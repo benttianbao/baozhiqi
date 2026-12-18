@@ -158,6 +158,7 @@ public class MainActivity extends FlutterActivity {
                             m.put("minute",p.getInt("reminder_minute",0));
                             m.put("lead",p.getInt("impending_days",7));
                             m.put("imageCount",ProductImages.count(this));
+                            m.put("version",getPackageManager().getPackageInfo(getPackageName(),0).versionName);
                             result.success(m); return;
                         case "schedule":
                             p.edit().putBoolean("reminder_enabled",Boolean.TRUE.equals(call.argument("enabled")))

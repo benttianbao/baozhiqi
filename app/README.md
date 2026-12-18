@@ -1,4 +1,10 @@
-# 保质期管家 · Android 核心版
+# 保质期管家 · Flutter 离线库存
+
+## iOS
+
+主程序在 ios/Runner，桌面扩展在 ios/ExpiryWidgets。请按 [Mac 接续说明](../docs/iOS接续.md)准备工具链并执行验证。应用最低 iOS 15.0，原生代码尚待 Mac 编译。
+
+## Android
 
 Flutter 3.24.5、Dart 3.5.4、JDK 17、Android SDK 34、AGP 8.5.2、Gradle 8.7。最低 Android 8.0。Flutter 安装目录可加入当前终端 PATH，不需要 Android Studio。首次构建需获取依赖，应用运行全程离线。
 
@@ -6,7 +12,7 @@ Flutter 3.24.5、Dart 3.5.4、JDK 17、Android SDK 34、AGP 8.5.2、Gradle 8.7�
 
 ## 第三阶段真机检查
 
-使用 `pwsh -File tools/verify-stage3.ps1 -BuildOnly` 构建独立 ARM64 测试包。使用 `pwsh -File tools/verify-stage3.ps1` 在已授权且没有同名 QA 包的手机上执行 54 组自检（53 组共用业务用例和 1 组 Android 农历校验），脚本只移除本次临时安装。真机和开发机复用 test/third_cases.dart，独立入口 test/third_device.dart 会校验应用目录。系统选择器、重启和真实时间跳变另行观察。样例库存和测试图片均未在交付入口引用。
+使用 `pwsh -File tools/verify-stage3.ps1 -BuildOnly` 构建独立 ARM64 测试包。使用 `pwsh -File tools/verify-stage3.ps1` 在已授权且没有同名 QA 包的手机上执行 57 组自检（56 组共用业务用例和 1 组 Android 农历校验），脚本只移除本次临时安装。真机和开发机复用 test/third_cases.dart，独立入口 test/third_device.dart 会校验应用目录。系统选择器、重启和真实时间跳变另行观察。样例库存和测试图片均未在交付入口引用。
 
 需要接着验证界面、文件选择器和桌面组件时，首次安装使用 `pwsh -File tools/verify-stage3.ps1 -KeepInstalled`。此模式不自动移除独立包。仅构建时用 `-BuildOnly`，不访问手机。用 `pwsh -File tools/make-csv-fixtures.ps1` 生成两种编码的本机样表。
 

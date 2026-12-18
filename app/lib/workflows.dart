@@ -322,10 +322,14 @@ class _ScanState extends State<ScanPage> {
         final lots = stock.batches(p['id']);
         String? action = mode;
         if (mode == '入库') {
-          action = await choose(context, '${p["name"]} · $code', {
-            '新增批次': '新增批次',
-            if (lots.isNotEmpty) ...{'补货': '补货到已有批次', '详情': '查看详情'}
-          });
+          action = await choose(
+              context,
+              '${p["name"]} · $code',
+              {
+                '新增批次': '新增批次',
+                if (lots.isNotEmpty) ...{'补货': '补货到已有批次', '详情': '查看详情'}
+              },
+              rawTitle: true);
         }
         if (action == null || !mounted) return;
         if (action == '详情') {

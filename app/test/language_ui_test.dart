@@ -13,6 +13,8 @@ void main() {
     expect(translated('11 天 · 2 批 · 0.1 盒', 'English'),
         '11 days · 2 batches · 0.1 boxes');
     expect(translated('继续扫码调整', 'English'), 'Scan next adjustment');
+    expect(translated('+1盒 · 2盒 · 24小时', 'English'),
+        '+1 box · 2 boxes · 24 hours');
     expect(translated('临期 1 批', '繁體中文'), '臨期 1 批');
     expect(translated('未知词条', 'English'), '未知词条');
     expect(translated('临期', 'unsupported'), '临期');

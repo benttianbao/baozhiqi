@@ -251,7 +251,8 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     widgetUpdate?.cancel();
     widgetUpdate = Timer(const Duration(milliseconds: 250), () async {
       try {
-        await widgetChannel.invokeMethod('refresh');
+        await widgetChannel.invokeMethod(
+            'refresh', Platform.isIOS ? widgetSnapshot(stock) : null);
       } on PlatformException {/* 下次前台刷新时重试 */}
     });
   }
@@ -263,6 +264,11 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       return;
     }
     final id = target['node'] as int;
+    if (target['space'] != null && target['space'] != stock.space) {
+      message(context, '组件范围已失效，请重新配置');
+      refreshWidgets();
+      return;
+    }
     final node = stock.node(id);
     if (id != 0 && (node == null || node['space'] != stock.space)) {
       message(context, '组件范围已失效，请重新配置');
@@ -296,7 +302,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    if (Platform.isAndroid) {
+    if (Platform.isAndroid || Platform.isIOS) {
       stock.addListener(refreshWidgets);
       refreshWidgets();
       widgetChannel.setMethodCallHandler((call) async {
@@ -307,6 +313,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
           fromWidget();
+          if (Platform.isIOS) checkIosBackup();
         }
       });
     }
@@ -340,6 +347,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       attempt(context, () async {
         await stock.load();
         await cleanRetiredImages();
+        if (Platform.isIOS) await checkIosBackup();
       });
     }
   }
@@ -347,7 +355,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    if (Platform.isAndroid) {
+    if (Platform.isAndroid || Platform.isIOS) {
       stock.removeListener(refreshWidgets);
       widgetUpdate?.cancel();
       widgetChannel.setMethodCallHandler(null);
@@ -574,217 +582,216 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                         ? const StatsPage()
                         : page == 1
                             ? SettingsPage(current: visibleRows)
-                            : Column(children: [
-                                if (!selecting) ...[
-                                  ColoredBox(
-                                      color: green,
-                                      child: Row(children: [
-                                        for (final s in [
-                                          '全部',
-                                          '临期',
-                                          '已过期',
-                                          '已归档'
-                                        ])
-                                          metric(
-                                              batchCount(found.where(
-                                                      (l) => inFilter(l, s)))
-                                                  .toString(),
-                                              s == '全部'
-                                                  ? criteria['archived'] ==
-                                                              true ||
-                                                          criteria['state'] !=
-                                                              null
-                                                      ? '匹配'
-                                                      : '在用'
-                                                  : s,
-                                              () => select(s))
-                                      ])),
-                                  Padding(
-                                      padding: const EdgeInsets.fromLTRB(
-                                          10, 5, 0, 0),
-                                      child: Align(
-                                          alignment: Alignment.centerLeft,
-                                          child: strip([
+                            : inventoryBody(
+                                [
+                                    if (!selecting) ...[
+                                      ColoredBox(
+                                          color: green,
+                                          child: Row(children: [
                                             for (final s in [
                                               '全部',
-                                              if (filter == '临期' ||
-                                                  filter == '已过期')
-                                                filter,
-                                              '正常',
-                                              '无到期日',
+                                              '临期',
+                                              '已过期',
+                                              '已归档'
                                             ])
-                                              chip(
-                                                  s == filter && s != '全部'
-                                                      ? '$s ×'
+                                              metric(
+                                                  batchCount(found.where((l) =>
+                                                          inFilter(l, s)))
+                                                      .toString(),
+                                                  s == '全部'
+                                                      ? criteria['archived'] ==
+                                                                  true ||
+                                                              criteria[
+                                                                      'state'] !=
+                                                                  null
+                                                          ? '匹配'
+                                                          : '在用'
                                                       : s,
-                                                  s == filter,
-                                                  () => select(
-                                                      s == filter ? '全部' : s))
-                                          ]))),
-                                  Padding(
-                                      padding: const EdgeInsets.only(left: 10),
-                                      child: Align(
-                                          alignment: Alignment.centerLeft,
-                                          child: strip([
-                                            chip(grouped ? '商品视图 ▾' : '批次视图 ▾',
-                                                false, () async {
-                                              final value = await choose(
-                                                  context,
-                                                  '显示方式',
-                                                  {1: '商品视图', 0: '批次视图'});
-                                              if (value != null &&
-                                                  context.mounted) {
-                                                await attempt(
-                                                    context,
-                                                    () => stock.preference(
-                                                        'grouped', value));
-                                              }
-                                            }),
+                                                  () => select(s))
+                                          ])),
+                                      Padding(
+                                          padding: const EdgeInsets.fromLTRB(
+                                              10, 5, 0, 0),
+                                          child: Align(
+                                              alignment: Alignment.centerLeft,
+                                              child: strip([
+                                                for (final s in [
+                                                  '全部',
+                                                  if (filter == '临期' ||
+                                                      filter == '已过期')
+                                                    filter,
+                                                  '正常',
+                                                  '无到期日',
+                                                ])
+                                                  chip(
+                                                      s == filter && s != '全部'
+                                                          ? '$s ×'
+                                                          : s,
+                                                      s == filter,
+                                                      () => select(s == filter
+                                                          ? '全部'
+                                                          : s))
+                                              ]))),
+                                      Padding(
+                                          padding:
+                                              const EdgeInsets.only(left: 10),
+                                          child: Align(
+                                              alignment: Alignment.centerLeft,
+                                              child: strip([
+                                                chip(
+                                                    grouped
+                                                        ? '商品视图 ▾'
+                                                        : '批次视图 ▾',
+                                                    false, () async {
+                                                  final value = await choose(
+                                                      context,
+                                                      '显示方式',
+                                                      {1: '商品视图', 0: '批次视图'});
+                                                  if (value != null &&
+                                                      context.mounted) {
+                                                    await attempt(
+                                                        context,
+                                                        () => stock.preference(
+                                                            'grouped', value));
+                                                  }
+                                                }),
+                                                chip(
+                                                    '${stock.cardMode} ▾',
+                                                    false,
+                                                    () => go(context,
+                                                        const CardSettings())),
+                                                chip('排序 · $order ▾', false,
+                                                    () async {
+                                                  final value = await choose(
+                                                      context, '排序方式', {
+                                                    for (final s in sortOptions)
+                                                      s: s
+                                                  });
+                                                  if (value != null) {
+                                                    setState(
+                                                        () => order = value);
+                                                  }
+                                                }),
+                                                chip(
+                                                    criteria.isEmpty
+                                                        ? '筛选'
+                                                        : '编辑条件',
+                                                    criteria.isNotEmpty,
+                                                    advanced),
+                                                chip(
+                                                    '已开封',
+                                                    opened,
+                                                    () => setState(() =>
+                                                        opened = !opened)),
+                                                if (categories.isNotEmpty)
+                                                  chip(
+                                                      category == ''
+                                                          ? '分类 ▾'
+                                                          : category,
+                                                      category != '', () async {
+                                                    final value = await choose(
+                                                        context, '分类', {
+                                                      '': '全部分类',
+                                                      for (final s
+                                                          in categories)
+                                                        s: s
+                                                    });
+                                                    if (value != null) {
+                                                      setState(() =>
+                                                          category = value);
+                                                    }
+                                                  }),
+                                              ]))),
+                                      if (searching &&
+                                          search == '' &&
+                                          stock.searches.isNotEmpty)
+                                        strip([
+                                          for (final s in stock.searches)
                                             chip(
-                                                '${stock.cardMode} ▾',
+                                                s,
                                                 false,
-                                                () => go(context,
-                                                    const CardSettings())),
-                                            chip('排序 · $order ▾', false,
-                                                () async {
-                                              final value = await choose(
-                                                  context, '排序方式', {
-                                                for (final s in sortOptions)
-                                                  s: s
-                                              });
-                                              if (value != null) {
-                                                setState(() => order = value);
-                                              }
-                                            }),
-                                            chip(
-                                                criteria.isEmpty
-                                                    ? '筛选'
-                                                    : '编辑条件',
-                                                criteria.isNotEmpty,
-                                                advanced),
-                                            chip(
-                                                '已开封',
-                                                opened,
-                                                () => setState(
-                                                    () => opened = !opened)),
-                                            if (categories.isNotEmpty)
-                                              chip(
-                                                  category == ''
-                                                      ? '分类 ▾'
-                                                      : category,
-                                                  category != '', () async {
-                                                final value = await choose(
-                                                    context, '分类', {
-                                                  '': '全部分类',
-                                                  for (final s in categories)
-                                                    s: s
-                                                });
-                                                if (value != null) {
-                                                  setState(
-                                                      () => category = value);
-                                                }
-                                              }),
-                                          ]))),
-                                  if (searching &&
-                                      search == '' &&
-                                      stock.searches.isNotEmpty)
-                                    strip([
-                                      for (final s in stock.searches)
-                                        chip(
-                                            s,
-                                            false,
-                                            () => setState(() {
-                                                  query.text = s;
-                                                  search = s;
-                                                })),
-                                      TextButton(
-                                          onPressed: () => stock.remember(''),
-                                          child: const UiText('清除历史'))
-                                    ]),
-                                  if (criteria.isNotEmpty)
-                                    Row(children: [
-                                      Expanded(
-                                          child: TextButton(
-                                              onPressed: advanced,
-                                              child: UiText(
-                                                  '${batchCount(visible)} 批 · ${filterLabel(criteria)}',
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis))),
-                                      IconButton(
-                                          tooltip: ui('清除条件'),
-                                          onPressed: () => apply({}),
-                                          icon: const Icon(Icons.clear))
-                                    ]),
-                                  if (unread > 0)
-                                    TextButton.icon(
-                                        onPressed: () => open('库存总览'),
-                                        icon: const Icon(
-                                            Icons.warning_amber_rounded,
-                                            color: Colors.orange),
-                                        label: UiText('安全库存 · $unread 项待查看')),
-                                ],
-                                Expanded(
-                                    child: rows.isEmpty
-                                        ? Center(
-                                            child: Column(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                const Icon(
-                                                    Icons.inventory_2_outlined,
-                                                    size: 54,
-                                                    color: green),
-                                                const SizedBox(height: 14),
-                                                UiText(
-                                                    stock.products.isEmpty
-                                                        ? '还没有库存记录'
-                                                        : '没有符合条件的批次',
-                                                    style: bold),
-                                                const SizedBox(height: 8),
-                                                if (stock.products.isEmpty)
-                                                  TextButton.icon(
-                                                      onPressed: () => go(
-                                                          context,
-                                                          EditPage(
-                                                              scope: criteria,
-                                                              onFolder: (id) =>
-                                                                  apply({
-                                                                    'folder': [
-                                                                      id
-                                                                    ]
-                                                                  }))),
-                                                      icon:
-                                                          const Icon(Icons.add),
-                                                      label: const UiText(
-                                                          '添加第一件商品'))
-                                                else
-                                                  TextButton(
-                                                      onPressed: () =>
-                                                          setState(() {
-                                                            reset();
-                                                            searching =
-                                                                opened = false;
-                                                            search = '';
-                                                          }),
-                                                      child:
-                                                          const UiText('重置筛选'))
-                                              ]))
-                                        : ListView.builder(
-                                            controller: listing,
-                                            padding: const EdgeInsets.fromLTRB(
-                                                10, 6, 10, 90),
-                                            itemCount: gallery
-                                                ? (rows.length + 1) ~/ 2
-                                                : rows.length,
-                                            itemBuilder: (c, i) => gallery
-                                                ? pair(
-                                                    item(2 * i),
-                                                    2 * i + 1 < rows.length
-                                                        ? item(2 * i + 1)
-                                                        : const SizedBox
-                                                            .shrink())
-                                                : item(i)))
-                              ]),
+                                                () => setState(() {
+                                                      query.text = s;
+                                                      search = s;
+                                                    })),
+                                          TextButton(
+                                              onPressed: () =>
+                                                  stock.remember(''),
+                                              child: const UiText('清除历史'))
+                                        ]),
+                                      if (criteria.isNotEmpty)
+                                        Row(children: [
+                                          Expanded(
+                                              child: TextButton(
+                                                  onPressed: advanced,
+                                                  child: UiText(
+                                                      '${batchCount(visible)} 批 · ${filterLabel(criteria)}',
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow
+                                                          .ellipsis))),
+                                          IconButton(
+                                              tooltip: ui('清除条件'),
+                                              onPressed: () => apply({}),
+                                              icon: const Icon(Icons.clear))
+                                        ]),
+                                      if (unread > 0)
+                                        TextButton.icon(
+                                            onPressed: () => open('库存总览'),
+                                            icon: const Icon(
+                                                Icons.warning_amber_rounded,
+                                                color: Colors.orange),
+                                            label:
+                                                UiText('安全库存 · $unread 项待查看')),
+                                    ],
+                                  ],
+                                rows.isEmpty
+                                    ? Center(
+                                        child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                            const Icon(
+                                                Icons.inventory_2_outlined,
+                                                size: 54,
+                                                color: green),
+                                            const SizedBox(height: 14),
+                                            UiText(
+                                                stock.products.isEmpty
+                                                    ? '还没有库存记录'
+                                                    : '没有符合条件的批次',
+                                                style: bold),
+                                            const SizedBox(height: 8),
+                                            if (stock.products.isEmpty)
+                                              TextButton.icon(
+                                                  onPressed: () => go(
+                                                      context,
+                                                      EditPage(
+                                                          scope: criteria,
+                                                          onFolder: (id) =>
+                                                              apply({
+                                                                'folder': [id]
+                                                              }))),
+                                                  icon: const Icon(Icons.add),
+                                                  label:
+                                                      const UiText('添加第一件商品'))
+                                            else
+                                              TextButton(
+                                                  onPressed: () => setState(() {
+                                                        reset();
+                                                        searching =
+                                                            opened = false;
+                                                        search = '';
+                                                      }),
+                                                  child: const UiText('重置筛选'))
+                                          ]))
+                                    : null,
+                                gallery ? (rows.length + 1) ~/ 2 : rows.length,
+                                (c, i) => gallery
+                                    ? pair(
+                                        item(2 * i),
+                                        2 * i + 1 < rows.length
+                                            ? item(2 * i + 1)
+                                            : const SizedBox.shrink())
+                                    : item(i)),
                 bottomNavigationBar: selecting
                     ? SafeArea(
                         child: Padding(
@@ -798,6 +805,34 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                                       },
                                 child: UiText(bulkTitle(picked)))))
                     : navigation()));
+      });
+  Widget inventoryBody(List<Widget> header, Widget? empty, int count,
+          IndexedWidgetBuilder row) =>
+      LayoutBuilder(builder: (context, size) {
+        const padding = EdgeInsets.fromLTRB(10, 6, 10, 90);
+        if (size.maxHeight < 420) {
+          return CustomScrollView(controller: listing, slivers: [
+            SliverToBoxAdapter(child: Column(children: header)),
+            if (empty != null)
+              SliverFillRemaining(hasScrollBody: false, child: empty)
+            else
+              SliverPadding(
+                  padding: padding,
+                  sliver:
+                      SliverList.builder(itemCount: count, itemBuilder: row))
+          ]);
+        }
+        return Column(children: [
+          ...header,
+          Expanded(
+              child: empty == null
+                  ? ListView.builder(
+                      controller: listing,
+                      padding: padding,
+                      itemCount: count,
+                      itemBuilder: row)
+                  : Center(child: SingleChildScrollView(child: empty)))
+        ]);
       });
   Widget card(RowData p, List<RowData> lots, bool group, {bool child = false}) {
     final l = lots.first, id = p['id'] as int;

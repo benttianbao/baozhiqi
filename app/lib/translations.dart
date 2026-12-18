@@ -1,5 +1,20 @@
 // 只翻译展示词条，存储、筛选键与交换格式沿用原值。
 const phrases = <String, (String, String)>{
+  '长按主屏幕添加今日库存和库存概览': (
+    'Hold the Home Screen to add Today or Overview',
+    '長按主畫面新增今日庫存和庫存概覽'
+  ),
+  '到期后首次打开应用时备份': ('Back up on first open after the interval', '到期後首次開啟應用時備份'),
+  '文件保存在我的': ('Find local backups in On My', '檔案儲存在我的'),
+  '的保质期管家': ('/ Shelf Life /', '的保質期管家'),
+  '目录': ('folder', '目錄'),
+  '备份未加密': ('Backups are unencrypted', '備份未加密'),
+  '卸载前请导出': ('Export before uninstalling', '移除前請匯出'),
+  '关闭定期备份': ('Disable scheduled backup', '關閉定期備份'),
+  '每天提醒查看库存': ('Daily reminder to check stock', '每日提醒查看庫存'),
+  '相机不可用': ('Camera unavailable', '相機不可用'),
+  '请在系统设置中允许使用相机': ('Allow camera access in Settings', '請在系統設定中允許使用相機'),
+  '没有识别到条码': ('No barcode detected', '未識別到條碼'),
   '本期消耗最多': ('Most used this period', '本期消耗最多'),
   '本期丢弃最多': ('Most discarded this period', '本期丟棄最多'),
   '继续扫码入库': ('Scan next item in', '繼續掃碼入庫'),

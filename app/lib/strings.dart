@@ -38,7 +38,9 @@ String translated(String label, String language) {
   final value = label.replaceAllMapped(_words, (m) {
     final item = phrases[m[0]];
     if (item == null) return m[0]!;
-    return english ? item.$1 : item.$2;
+    if (!english) return item.$2;
+    final space = m.start > 0 && RegExp('[0-9]').hasMatch(label[m.start - 1]);
+    return space ? ' ${item.$1}' : item.$1;
   });
   if (!english) return value;
   return value

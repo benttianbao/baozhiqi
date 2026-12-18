@@ -158,7 +158,7 @@ class PreferencesPage extends StatelessWidget {
                 option('显示模式'),
                 option('主题色'),
                 option('字号'),
-                if (Platform.isAndroid) const LauncherTile()
+                if (Platform.isAndroid || Platform.isIOS) const LauncherTile()
               ])),
               heading('字段与分类模板'),
               panel(Column(children: [

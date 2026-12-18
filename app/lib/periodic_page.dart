@@ -32,10 +32,15 @@ class _PeriodicState extends State<PeriodicPage> {
     setState(() => busy = true);
     try {
       await attempt(context, () async {
-        final ok = days == null
-            ? await device.invokeMethod<bool>('periodicNow')
+        var ok = days == null
+            ? Platform.isIOS
+                ? await checkIosBackup(force: true)
+                : await device.invokeMethod<bool>('periodicNow')
             : await device
                 .invokeMethod<bool>('periodicConfigure', {'days': days});
+        if (Platform.isIOS && ok == true && days != null && days > 0) {
+          ok = await checkIosBackup();
+        }
         if (!mounted || ok == null) {
           return;
         }
@@ -97,21 +102,30 @@ class _PeriodicState extends State<PeriodicPage> {
                               style: const TextStyle(color: Colors.red)),
                       ]
                     ])),
-                const UiText(
-                    '选择周期后，请授权一个专用本机目录。备份包含所有空间、流水、图片与偏好，文件未加密。每次新建文件，旧文件需自行管理。系统节电策略可能延迟任务，关闭后保留已保存文件。',
-                    style: small),
+                if (Platform.isIOS)
+                  const UiText(
+                      '到期后首次打开应用时备份。文件保存在我的 iPhone 的保质期管家 Backups 目录。备份未加密，卸载前请导出。',
+                      style: small)
+                else
+                  const UiText(
+                      '选择周期后，请授权一个专用本机目录。备份包含所有空间、流水、图片与偏好，文件未加密。每次新建文件，旧文件需自行管理。系统节电策略可能延迟任务，关闭后保留已保存文件。',
+                      style: small),
                 if (busy) const LinearProgressIndicator(),
                 for (final k in [1, 7])
                   OutlinedButton(
                       onPressed: busy ? null : () => change(k),
-                      child: UiText(k == 1 ? '每天 · 选择目录' : '每周 · 选择目录')),
+                      child: UiText(Platform.isIOS
+                          ? (k == 1 ? '每天' : '每周')
+                          : k == 1
+                              ? '每天 · 选择目录'
+                              : '每周 · 选择目录')),
                 if (enabled) ...[
                   FilledButton(
                       onPressed: busy ? null : () => change(null),
                       child: const UiText('立即备份到此目录')),
                   TextButton(
                       onPressed: busy ? null : () => change(0),
-                      child: const UiText('关闭并释放目录授权'))
+                      child: UiText(Platform.isIOS ? '关闭定期备份' : '关闭并释放目录授权'))
                 ]
               ]
             ]))));

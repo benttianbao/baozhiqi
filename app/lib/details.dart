@@ -202,7 +202,7 @@ class Details extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const UiText('商品与批次资料', style: bold),
-                              UiText(
+                              Text(
                                   joinInfo([
                                     info(p),
                                     p['barcode'],
@@ -213,13 +213,14 @@ class Details extends StatelessWidget {
                                     current['place'],
                                     current['source'],
                                     if (current['supplier'] != '')
-                                      '供应商 ${current['supplier']}',
+                                      '${ui("供应商")} ${current['supplier']}',
                                     current['bought'],
-                                    if (p['rating'] > 0) '评分 ${p['rating']} 星',
+                                    if (p['rating'] > 0)
+                                      ui('评分 ${p['rating']} 星'),
                                     if (p['capacity'] != '')
-                                      '容量 ${p['capacity']}',
+                                      '${ui("容量")} ${p['capacity']}',
                                     if (p['listPrice'] != '')
-                                      '标价 ${p['listCurrency']} ${p['listPrice']}',
+                                      '${ui("标价")} ${p['listCurrency']} ${p['listPrice']}',
                                     p['description'],
                                     current['note']
                                   ]),

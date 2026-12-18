@@ -1,0 +1,18 @@
+Formatted 55 files (0 changed) in 1.03 seconds.
+No issues found! (ran in 3.8s)
+00:43 +225: All tests passed!
+BUILD SUCCESSFUL in 31s
+package: name='com.local.expiry' versionCode='14' versionName='1.4.0' platformBuildVersionName='14' platformBuildVersio
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='com.local.expiry.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+PASS ClassicLauncher -> MainActivity
+PASS OceanLauncher -> MainActivity
+Verified using v2 scheme (APK Signature Scheme v2): true
+0 errors, 7 warnings
+94AD797E64A0CBBA9D5AAFEA8C7D23B7A6FA9607A0FBADBD389ACD1BCD8354FA  expiry-1.4.0-android.apk
+com.local.expiry.OfflineTest tests=16 skipped=0 failures=0 errors=0
+PASS iOS static checks: 78 project IDs, 24 channel methods, 33 RGB images, plists, XML, App Groups and widget embedding
+PASS bash -n tools/verify-ios.sh (syntax only)
+PENDING macOS Xcode build, native XCTest, signing and iPhone device tests

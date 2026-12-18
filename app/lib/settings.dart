@@ -129,7 +129,9 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
         ListTile(
             leading: const Icon(Icons.schedule, color: green),
             title: const UiText('定期备份'),
-            subtitle: const UiText('每天或每周 · 仅保存到选定的本机目录', style: small),
+            subtitle: UiText(
+                Platform.isIOS ? '到期后首次打开应用时备份' : '每天或每周 · 仅保存到选定的本机目录',
+                style: small),
             onTap: processing ? null : () => go(context, const PeriodicPage())),
         if (processing) const LinearProgressIndicator()
       ])),
@@ -138,7 +140,8 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
         SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: const UiText('每日库存提醒'),
-            subtitle: const UiText('汇总临期和已过期的在用批次', style: small),
+            subtitle: UiText(Platform.isIOS ? '每天提醒查看库存' : '汇总临期和已过期的在用批次',
+                style: small),
             value: cfg['enabled'],
             onChanged: (v) => attempt(context, () async {
                   if (!v || await allow()) await update({'enabled': v});
@@ -176,6 +179,11 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
             title: const UiText('录入与个性化'),
             subtitle: const UiText('模板、底部导航、快捷操作及外观'),
             onTap: () => go(context, const PreferencesPage())),
+        if (Platform.isIOS)
+          const ListTile(
+              leading: Icon(Icons.widgets_outlined),
+              title: UiText('桌面组件'),
+              subtitle: UiText('长按主屏幕添加今日库存和库存概览')),
         if (Platform.isAndroid)
           ListTile(
               leading: const Icon(Icons.widgets_outlined),
@@ -269,7 +277,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
       heading('关于'),
       if (cfg['imageCount'] != null)
         UiText('本机商品图片  ${cfg['imageCount']} 张', style: small),
-      const UiText('保质期管家  1.3.5\n数据和图片仅保存在这台设备。卸载或清除应用数据会删除所有记录。',
+      UiText('保质期管家  ${cfg['version'] ?? ''}\n数据和图片仅保存在这台设备。卸载或清除应用数据会删除所有记录。',
           style: small)
     ]);
   }

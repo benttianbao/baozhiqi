@@ -17,6 +17,7 @@ import 'stock_csv.dart';
 part 'home.dart';
 part 'strings.dart';
 part 'launcher.dart';
+part 'ios_support.dart';
 part 'csv_page.dart';
 part 'navigation.dart';
 part 'customize.dart';
@@ -53,12 +54,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     final config = (await device.invokeMapMethod<String, dynamic>('settings'))!;
-    stock = Inventory(await openStore(
-        databaseFactory, '${await getDatabasesPath()}/expiry.db',
+    final root =
+        Platform.isIOS ? config['store'] as String : await getDatabasesPath();
+    stock = Inventory(await openStore(databaseFactory, '$root/expiry.db',
         lead: config['lead']));
+    if (Platform.isIOS) {
+      await relocateImages(stock.db, Directory(config['images'] as String));
+    }
     await stock.load();
     await cleanRetiredImages();
-    await device.invokeMethod('schedule', config);
+    if (!Platform.isIOS) await device.invokeMethod('schedule', config);
     runApp(const ExpiryApp());
   } catch (e) {
     runApp(MaterialApp(
@@ -128,12 +133,15 @@ class ExpiryApp extends StatelessWidget {
             builder: (c, child) {
               final scale =
                   const {'标准': 1.0, '大': 1.15, '特大': 1.3}[stock.option('字号')];
-              return scale == null
+              final page = scale == null
                   ? child!
                   : MediaQuery(
                       data: MediaQuery.of(c)
                           .copyWith(textScaler: TextScaler.linear(scale)),
                       child: child!);
+              return Theme.of(c).platform == TargetPlatform.iOS
+                  ? SafeArea(top: false, bottom: false, child: page)
+                  : page;
             },
             debugShowCheckedModeBanner: false,
             title: ui('保质期管家'),
@@ -190,8 +198,8 @@ Future<bool> confirm(BuildContext context, String title, String body,
                   onPressed: () => Navigator.pop(c, true), child: UiText(yes))
             ])) ??
     false;
-Future<T?> choose<T>(
-        BuildContext context, String title, Map<T, String> options) =>
+Future<T?> choose<T>(BuildContext context, String title, Map<T, String> options,
+        {bool rawTitle = false}) =>
     showModalBottomSheet<T>(
         context: context,
         useSafeArea: true,
@@ -201,7 +209,9 @@ Future<T?> choose<T>(
               Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                  child: UiText(title, style: bold)),
+                  child: rawTitle
+                      ? Text(title, style: bold)
+                      : UiText(title, style: bold)),
               for (final e in options.entries)
                 ListTile(
                     title: e.key is Map ? Text(e.value) : UiText(e.value),

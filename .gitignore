@@ -14,3 +14,5 @@ dist/
 *.p12
 *.mobileprovision
 __pycache__/
+/reference/
+/保质期管家_源码与需求文档.zip
