@@ -1,0 +1,5 @@
+PASS UTF-8 BOM cols=44 rows=10
+PASS UTF-8 BOM cols=3 rows=1
+PASS UTF-8 BOM cols=11 rows=10
+FAIL 1.3.3 UI current scope stale 7 / expected 8
+FAIL 1.3.3 re-import 44 columns: 8 saved, rows 3 and 4 rejected (opened 00:22, original date without time)

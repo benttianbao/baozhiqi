@@ -1,0 +1,12 @@
+row=0 differences=自动推算
+row=1 differences=自动推算
+row=2 differences=自动推算
+row=3 differences=自动推算
+row=4 differences=自动推算
+row=5 differences=
+row=6 differences=
+row=7 differences=
+PASS current scope 16 active rows, 8 from re-import. 44 columns checked per imported row.
+PASS tag QA134, 1 row, S312
+PASS set=1 10 rows, 434/440 cells identical. 6 legacy auto flags normalized 1 -> 0 with explicit expiry and zero life.
+PASS set=2 10 rows, 434/440 cells identical. 6 legacy auto flags normalized 1 -> 0 with explicit expiry and zero life.

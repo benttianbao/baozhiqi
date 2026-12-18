@@ -1,0 +1,5 @@
+> Task :app:compileReleaseAndroidTestJavaWithJavac
+> Task :app:assembleReleaseAndroidTest UP-TO-DATE
+> Task :app:assembleRelease
+BUILD SUCCESSFUL in 7s
+PASS QA packages (build only)

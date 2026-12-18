@@ -1,0 +1,17 @@
+PASS 5 identical backups (daily, immediate, weekly, directory restored, after restore + maintenance) SHA256=B981A4E6E6C993303836000B21E730E6C7E07606E32B48D684B63B2DFFE61C1F
+PASS space rows=2
+PASS rule rows=5
+PASS pref rows=6
+PASS setting rows=1
+PASS node rows=3
+PASS saved rows=0
+PASS product rows=8
+PASS lot rows=11
+PASS movement rows=14
+PASS boundary rows=0
+PASS crossing rows=0
+PASS audit rows=0
+PASS counted rows=0
+PASS daily_stat rows=2
+PASS block=0 bytes=17716 SHA-256 OK
+PASS block=1 bytes=69019 SHA-256 OK

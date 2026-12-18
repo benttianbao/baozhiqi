@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>保质期管家 · 离线界面对照</title>
+<style>
+*{box-sizing:border-box}body,button,select{font:15px/1.62 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#1c3831}body{margin:0;background:#f4f6f2}button,select{cursor:pointer;border:1px solid #dce4df;background:white;border-radius:8px;padding:6px 12px}button:hover,select:hover{background:#eef6ee}button:focus-visible,select:focus-visible{outline:3px solid #d0963f}header{background:#123f34;color:white}header>div,main{max-width:1530px;margin:auto}header>div{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;gap:10px}header strong{font-size:19px;letter-spacing:1px}header span{color:#d4e6db;font-size:13px}main{display:grid;grid-template-columns:211px minmax(0,1fr);gap:24px;padding:22px 30px}nav{border-right:1px solid #d4dfd8;padding-right:14px}nav button{display:flex;gap:11px;align-items:center;border:0;text-align:left;width:100%;padding:7px 10px;margin:1px 0;background:transparent;font-size:14px}nav button span{font:12px Consolas,monospace;color:#628076}nav button[aria-current=true]{background:#dbece0;color:#105337;font-weight:700}nav p,.foot{font-size:12px;color:#567065}nav p{margin:10px}h1{font-size:clamp(21px,2.05vw,31px);line-height:1.35;margin:4px 0 10px;letter-spacing:-.6px}h2,h3,p{margin:0}h2{font-size:16px}h3{font-size:14px;color:#176548;margin:0 0 4px}section{min-width:0}.bar,.fighead,.arrows{display:flex;align-items:center;justify-content:space-between;gap:7px}.bar{margin-bottom:6px;color:#257052;font-weight:700}.arrows button{font-size:13px}.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(268px,1.15fr);gap:14px;align-items:start;margin-top:14px}figure,article{background:white;border:1px solid #dee6df;border-radius:15px;margin:0;overflow:hidden}figure{padding:14px}.fighead{flex-wrap:wrap}.tag{color:#657870;font-size:12px}select{display:block;width:100%;margin:9px 0 12px;font-size:13px;padding:6px}.pic{width:100%;height:clamp(380px,56vh,670px);background:#f3f5f3;border:0;padding:0;display:flex;justify-content:center;cursor:zoom-in;border-radius:7px}.pic img{display:block;width:100%;height:100%;object-fit:contain;min-width:0}figcaption{font-size:12px;color:#526b61;margin-top:10px;line-height:1.5}article{font-size:14px;line-height:1.68}article div{padding:13px 17px;border-bottom:1px solid #e5ece6}article div:last-child{border:0}article div:first-child{background:#e8f3e9}article div:last-child h3{color:#87500c}.foot{padding:15px 0 8px}dialog{padding:0;border:none;border-radius:12px;width:min(94vw,1120px);background:#eef2ef}dialog::backdrop{background:#091c19c9}dialog .bar{position:sticky;top:0;background:white;padding:10px 18px;margin:0}dialog img{display:block;margin:auto;max-width:100%;height:auto}#picker{display:none}#count{font-size:13px;color:#547065}#route{font-size:13px;color:#51695e}#tasks{display:block;margin-top:6px;color:#537268;font:12px/1.55 Consolas,monospace}
+@media(max-width:1160px){.board{grid-template-columns:1fr 1fr}article{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.pic{height:49vh}main{padding:16px;gap:16px;grid-template-columns:192px minmax(0,1fr)}}
+@media(max-width:860px){nav{display:none}main{display:block;padding:12px}#picker{display:block;margin:0 0 14px}header>div{padding:11px 14px;flex-wrap:wrap}.board{gap:8px}figure{padding:9px}.pic{height:clamp(230px,78vw,480px)}.arrows button{padding:5px 8px}article{display:block}.fighead{display:block}.tag{display:block}header span{font-size:11px}h2{font-size:14px}.bar{font-size:13px;flex-wrap:wrap}h1{font-size:21px}select{font-size:13px;padding:5px}#count{display:none}}
+figure,article,.board,.fighead,.pic,select{min-width:0}article,figcaption{overflow-wrap:anywhere}
+@media(max-width:1160px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.pic{height:79vw}header>div{gap:3px}.tag{font-size:11px}.arrows{gap:4px}}
+</style></head>
+<body><header><div><strong>保质期管家　/　界面对照</strong><span>过期啦 4.4.0　×　Android 第一阶段　 ·　2026-12-16</span></div></header>
+<main><nav id="pages" aria-label="页面目录"></nav><section>
+<select id="picker" aria-label="选择对照页面"></select>
+<div class="bar"><span id="index"></span><div class="arrows"><button id="prev">← 上一页</button><span id="count"></span><button id="next">下一页 →</button></div></div>
+<h1 id="lead"></h1><p id="route"></p><div class="board">
+<figure><div class="fighead"><h2>过期啦</h2><span class="tag" id="kind0"></span></div><select aria-label="过期啦截图" id="choose0"></select><button class="pic" id="zoom0" aria-label="放大过期啦截图"><img id="img0" alt=""></button><figcaption id="caption0"></figcaption></figure><figure><div class="fighead"><h2>保质期管家</h2><span class="tag" id="kind1"></span></div><select aria-label="保质期管家截图" id="choose1"></select><button class="pic" id="zoom1" aria-label="放大保质期管家截图"><img id="img1" alt=""></button><figcaption id="caption1"></figcaption></figure>
+<article><div><h3>本项目采用的方案</h3><p id="proposal"></p></div><div><h3>过期啦 · 所见</h3><p id="observed"></p></div><div><h3>保质期管家 · 现状与计划</h3><p id="current"></p></div><div><h3>怎样检查</h3><p id="check"></p><span id="tasks"></span></div></article>
+</div><p class="foot">点击截图放大，使用左右方向键翻页。右侧图源可切换为原设计图。仅有线框图的页面尚未交付。<br>参考应用为空库存、未登录。截图仅用于本地核对。方案按阶段实施，截图仍为原版本。　<a href="开封扣减试算.html">试算多份库存扣减</a></p>
+</section></main><dialog id="viewer"><div class="bar"><span id="zoomLabel"></span><button id="close">关闭　×</button></div><img id="full" alt=""></dialog>
+<script>
+const slides=[
+ {
+  "id": "P01",
+  "title": "首页与导航",
+  "lead": "让常用状态留在首页，更多清单放侧栏",
+  "path": "首页 → 左上菜单 → 临近过期",
+  "a": [
+   [
+    "全部",
+    "验证/界面对照/home.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "侧栏",
+    "验证/界面对照/drawer.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "更多",
+    "验证/界面对照/menu.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "搜索",
+    "验证/界面对照/search.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "卡片样例",
+    "验证/界面对照/display.jpg",
+    "参考应用 · 内置示例"
+   ]
+  ],
+  "b": [
+   [
+    "空首页",
+    "../screens/phone_start.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "列表样例",
+    "../screens/home.png",
+    "本项目 · 界面样例"
+   ],
+   [
+    "单条记录",
+    "../screens/phone_added.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P01_首页记录列表.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "空首页只显示「全部」、扫码图标、更多菜单与底部五个入口。临期在侧栏，需点两次。显示偏好内有牛奶示例卡，展示封面、进度条、标签和剩余天数，未见真实库存卡。",
+  "current": "现版点一次就能查看临期，搜索也只需一次。代价是上方四个统计数与两排筛选占据首屏，「临期」「已过期」出现两遍。扫码入库藏在更多菜单里。",
+  "proposal": "已确认保留绿色统计概览，增加左侧抽屉，精简重复筛选。底部默认为「首页、日历、＋、统计、我的」。首页右上角放搜索和扫码。商品卡片默认详情模式，可切换简洁和双列画廊，自定义显示字段及排列顺序。",
+  "check": "混合批次同时标明过期批数与最近到期时间。有过期库存时显示「可用 7 盒｜实际 10 盒」。多级包装默认组合显示，开封后分列「未开封 5 盒｜已开封 2 盒，共剩 250 ml」，可展开逐份查看并对指定批次操作。",
+  "tasks": "S1-24～29 · S2-24 · S3-26、27"
+ },
+ {
+  "id": "P02",
+  "title": "详情与库存操作",
+  "lead": "先看本批还能用多少，再决定从哪批扣",
+  "path": "侧栏 → 活动历史（会员预览）",
+  "a": [
+   [
+    "活动历史预览",
+    "验证/界面对照/history.jpg",
+    "参考应用 · 会员预览"
+   ],
+   [
+    "卡片样例",
+    "验证/界面对照/display.jpg",
+    "参考应用 · 内置示例"
+   ]
+  ],
+  "b": [
+   [
+    "商品详情",
+    "../screens/phone_detail.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "扣减确认",
+    "../screens/phone_consume.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "拆分流水",
+    "../screens/phone_split.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P02_记录详情.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "没有实际记录，无法进入真实详情。只看到活动历史预览，操作按时间排列，右侧有日期、增减数量，下方可见备注。此图不能证明参考应用的批次详情如何布局。",
+  "current": "现版详情有到期日、剩余天数、数量和七个操作按钮；扣减页能手调分配。开封后会新增批次，详情下部显示库存活动及撤销。",
+  "proposal": "先用已开封的份，默认按实际到期早、剩余量少、开封早依次比较。支持调整优先级和手选具体份。明确标出商品或批次范围，优先展示消耗、补货、开封。",
+  "check": "两份同日到期，分别余 150 和 100 ml，另一份稍晚到期余 30 ml。默认消耗 120 ml，先扣 100 再扣 20。指定批次不得跨批，撤销逐份恢复。",
+  "tasks": "S1-17、19～22、27 · S2-21～23 · S3-26"
+ },
+ {
+  "id": "P03",
+  "title": "新增与编辑",
+  "lead": "一步进入手填，首屏就能改数量",
+  "path": "底部 ＋ → 手动输入 → 生产日期",
+  "a": [
+   [
+    "手动输入",
+    "验证/界面对照/form.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "新增菜单",
+    "验证/界面对照/add.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "日期键盘",
+    "验证/界面对照/date.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "更多模块",
+    "验证/界面对照/modules.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "过期提醒",
+    "验证/界面对照/record-alert.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "新增首屏",
+    "../screens/phone_form.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "录入样例",
+    "../screens/edit.png",
+    "本项目 · 界面样例"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P03_添加编辑记录.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "点 ＋ 先出现六种方式，手动输入需再点一次。表单首屏已展示名称、照片、日期、提醒、数量和单位，底部有「再加一次」「添加」。键盘上方出现今天、本月、上月、年份等快捷项。",
+  "current": "现版点一次 ＋ 即进表单，右上可保存。品牌、规格、分类排在日期前，数量在第三段，本机首屏看不到。底部另有「保存并继续扫码」。",
+  "proposal": "已确认底部「＋」默认单击打开可自定义的六宫格，长按直接手填。通用表单展示名称、图片、保质期、生产日期、到期提醒、数量、单位。底部快捷栏放分类、存放位置和标签，其他可选字段从「更多模块」添加。",
+  "check": "核对数字键盘、自动分隔、日历切换和快捷日期排序。点「本月」「上月」只预填年月，光标等待输入两位日号。键盘不遮挡当前字段，取消日历选择或保存失败时保留原输入。",
+  "tasks": "S1-28 · S2-15、18～20 · S3-22～25、27"
+ },
+ {
+  "id": "P04",
+  "title": "文件夹、标签与位置",
+  "lead": "浏览内容和管理结构分开",
+  "path": "首页 → 左上菜单 → 标签或文件夹",
+  "a": [
+   [
+    "侧栏",
+    "验证/界面对照/drawer.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "录入关联",
+    "验证/界面对照/form.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P04_文件夹标签位置管理.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "侧栏在常用清单下直接展开展示标签和文件夹，顶部保留当前选项，底部固定添加与管理入口。录入页也有标签、位置、文件夹快捷入口。",
+  "current": "P04 以独立管理页呈现层级与编辑操作。第一阶段只有商品分类和批次位置等基础字段，尚无完整管理树。",
+  "proposal": "侧栏用于快速查看与切换，重命名、移动、删除放管理页。选择位置时显示完整路径，空间名称始终可见，避免把位置当成独立库存。",
+  "check": "在两个文件夹下建立同名子项，切换后标题能区分。删除前展示影响数量，取消不变，禁止把父项移入后代。",
+  "tasks": "S2-01、03～05 · S3-23"
+ },
+ {
+  "id": "P05",
+  "title": "筛选与智能清单",
+  "lead": "快速筛选与保存条件共用一套规则",
+  "path": "首页 → 更多 → 快速筛选",
+  "a": [
+   [
+    "快速筛选",
+    "验证/界面对照/filters.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "更多",
+    "验证/界面对照/menu.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "搜索",
+    "验证/界面对照/search.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "现版列表",
+    "../screens/home.png",
+    "本项目 · 界面样例"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P05_筛选器智能清单.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "底部弹层把物品、文件夹、标签、位置、来源与日期条件做成逐行选择，当前值在右侧。是否过期等少量选项直接平铺，下方有重置和确定。",
+  "current": "P05 规划完整筛选和保存清单。现版是状态、排序和视图横条，已支持关键词、分类和已开封组合，尚不能保存为清单。",
+  "proposal": "首页只露出已选条件及命中数。弹层先改草稿，确定才生效。增加「保存为清单」，日后打开时重新查询库存。",
+  "check": "关闭弹层不更改原筛选。确认后显示条件数。无结果可一键重置，保存的清单在库存变化后自动更新。",
+  "tasks": "S1-29 · S2-06、07、24"
+ },
+ {
+  "id": "P06",
+  "title": "日历",
+  "lead": "把选中日期和当天要处理的物品放在一起",
+  "path": "底部 → 日历",
+  "a": [
+   [
+    "月历",
+    "验证/界面对照/calendar.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P06_日历视图.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "顶部显示月份与下拉入口，左上有筛选，右上有更多。月历下方是选中日期的事件区。无事件时提示可左右滑动日历。",
+  "current": "P06 已规划月历、日期标记、事件清单与月导出。第一阶段还没有日历入口。",
+  "proposal": "沿用上下布局，区分「今天」和「选中日期」。把到期、临期、开封等筛选放在月历与清单之间。空白日期仍保留月份和返回今天入口。",
+  "check": "跨年切月、闰日、同日多事件均能定位批次。购买日与录入日分属不同月份时按选中事件对账。",
+  "tasks": "S3-01、13、30"
+ },
+ {
+  "id": "P07",
+  "title": "库存总览与统计",
+  "lead": "数字下方直接给出可核对的明细",
+  "path": "侧栏 → 库存总览 / 活动历史",
+  "a": [
+   [
+    "库存总览",
+    "验证/界面对照/overview.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "历史预览",
+    "验证/界面对照/history.jpg",
+    "参考应用 · 会员预览"
+   ]
+  ],
+  "b": [
+   [
+    "现版单品流水",
+    "../screens/phone_split.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P07_统计趋势.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "总览顶部是物品、记录、库存、文件夹四项计数。空库存仍显示 4 个文件夹。活动历史预览用入库、出库、开封、调整标签切换，未实测统计图。",
+  "current": "P07 将库存趋势、消耗、价值、总览合在统计页。现版能看单品流水，尚无全局看板。",
+  "proposal": "先呈现当前空间和计数单位。点击数字直接查看构成明细，趋势图和全局活动历史保留独立入口。不同基础单位分开显示。",
+  "check": "同一款两批 2 盒和 3 盒，应为 1 种、2 批、5 盒。切换空间和归档范围后，总览、明细和流水口径一致。",
+  "tasks": "S2-17、21 · S3-02、03"
+ },
+ {
+  "id": "P08",
+  "title": "临期规则",
+  "lead": "先显示正在使用的规则，再展开算法",
+  "path": "我的 → 临期配置",
+  "a": [
+   [
+    "规则分配",
+    "验证/界面对照/rules.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "我的",
+    "验证/界面对照/settings.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "规则列表",
+    "../screens/rules.png",
+    "本项目 · 界面样例"
+   ],
+   [
+    "现版我的",
+    "../screens/phone_settings.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P08_临期规则配置.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "参考应用先列默认规则和各文件夹对应的规则。首屏就能看到食品、药品、化妆品分别使用哪套模板。",
+  "current": "现版优先展示模板及每一段公式，便于核对计算，难以从名称看出哪些批次在用。P08 已规划自定义规则。",
+  "proposal": "首页先展示默认规则和文件夹分配，再进入规则库管理区间。批次页显示生效来源与计算后的临期日期。改规则前预览受影响批次数。",
+  "check": "同一商品两批分别继承文件夹和指定规则。修改文件夹后，只有继承批次重算，显示原因可追溯。",
+  "tasks": "S1-14、15 · S2-03"
+ },
+ {
+  "id": "P09",
+  "title": "提醒与通知",
+  "lead": "在设置里直接看出下一次什么时候提醒",
+  "path": "我的 → 提醒通知 / 手动输入 → 过期提醒",
+  "a": [
+   [
+    "提醒设置",
+    "验证/界面对照/alerts.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "单条提醒",
+    "验证/界面对照/record-alert.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "本地提醒",
+    "../screens/phone_settings.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "开启后设置",
+    "../screens/phone_alarm.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P09_提醒设置通知中心.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "页面将每日开关、时间、铃声、状态、闹钟模式、本地日历与提醒类型分组。「需关注」在列表右侧可见。单条设置有不提醒、当天、多选提前天数及新增入口。",
+  "current": "现版有每日汇总、提醒时间和测试通知。P09 规划通知中心。刚确认的小时提醒、叠加与合并仍待开发。",
+  "proposal": "把系统授权状态和下一次计划放在最上方。批次内分开显示每日汇总、独立提醒，写明继承来源与下次时间。用一句预览解释同分钟合并效果。",
+  "check": "09:00 同时命中时默认一条，能看到商品和到期时间；改为分开发送则两条互不覆盖。权限关闭时标出原因。",
+  "tasks": "S1-30 · S3-12、13、19～21、24"
+ },
+ {
+  "id": "P10",
+  "title": "多选与批量操作",
+  "lead": "批量模式需要明确入口和明确退出",
+  "path": "首页 → 更多 → 批量操作",
+  "a": [
+   [
+    "空列表多选",
+    "验证/界面对照/batch.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "菜单",
+    "验证/界面对照/menu.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P10_多选批量操作.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "进入后顶部变为全选、已选 0 项、完成。空列表仍能进入，底部普通导航和新增按钮仍可见。因无数据，未看到勾选后的操作栏。",
+  "current": "P10 原方案是长按进入多选，底部有批量操作。新版需求已调整默认手势，第一阶段尚未交付批量操作。",
+  "proposal": "已确认长按商品卡片默认打开带「多选」入口的快捷菜单，可改为直接多选。可整件全选或展开逐批选择，部分选中显示半选。顶栏同时显示商品种数与批次数。",
+  "check": "鲜奶 3 批选 2 批时，商品半选，显示「已选 1 种商品，共 2 个批次」。折叠再展开仍保留选择。筛选后全选只影响当前结果，失败整组回滚。",
+  "tasks": "S2-08、22"
+ },
+ {
+  "id": "P11",
+  "title": "批量导入",
+  "lead": "从本地选文件后，先预览再确认",
+  "path": "我的 → 批量导入",
+  "a": [
+   [
+    "本地文件",
+    "验证/界面对照/import.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "数据入口",
+    "验证/界面对照/data.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P11_批量导入字段映射.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "先选择本地文件，下方是模板与四步说明，右下「开始导入」在未选文件时置灰。未选择文件或下载模板。",
+  "current": "P11 重点展示字段映射与预览，S3-04 已规划旧格式、编码和错误行处理。",
+  "proposal": "保留映射，增加文件选择前的空状态。用应用内生成的本地 CSV 样例代替在线模板。解析后并列显示可导入、冲突和错误行数。",
+  "check": "断网可获得样例。未选文件、取消或缺必要列时不写库。确认前能定位到原始行号，导入后数量对账。",
+  "tasks": "S3-04、07"
+ },
+ {
+  "id": "P12",
+  "title": "数据导出",
+  "lead": "选择条件时就知道将导出多少条",
+  "path": "我的 → 数据导出 → 导出字段",
+  "a": [
+   [
+    "导出条件",
+    "验证/界面对照/export.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "字段入口提示",
+    "验证/界面对照/export-info.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "数据入口",
+    "验证/界面对照/data.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P12_导出字段选择.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "一屏可见物品、文件夹、标签、临近过期、排序及多个状态筛选。底部固定记录数、重置、开始导出。点自定义字段出现会员提示，后续字段界面未核实。",
+  "current": "P12 已有选字段与筛选范围。项目可在本地免费导出，完整备份还需覆盖图片、流水和设置。",
+  "proposal": "筛选页底部固定预估行数和导出按钮。字段行显示已选数量。入口用「导出表格」和「完整备份」两个名称区分用途。",
+  "check": "无记录时导出置灰。筛选后 CSV 数据行等于预估数量，选字段顺序一致。取消文件选择不显示成功。",
+  "tasks": "S3-05～08"
+ },
+ {
+  "id": "P13",
+  "title": "字段模块",
+  "lead": "临时加一个字段，不必改整个表单",
+  "path": "手动输入 → 更多模块",
+  "a": [
+   [
+    "添加模块",
+    "验证/界面对照/modules.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "录入首屏",
+    "验证/界面对照/form.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "现版固定字段",
+    "../screens/phone_form.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P13_字段模块管理.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "弹层用图钉、拖动手柄和「物品」标签表示固定状态、顺序、所属层级，底部另有模块管理入口。",
+  "current": "P13 已规划字段开关和排序。现版表单按基础、保质期、库存与单位、批次资料依次向下排列。",
+  "proposal": "已确认按商品分类配置录入模板，各自设置常驻字段和拖动顺序。可为本次录入临时增加字段。建议明确标注商品共用资料和批次独有字段。",
+  "check": "修改药品模板不影响食品。临时添加批号只影响本次。隐藏字段再打开，历史值保留。修改批次购入价不改变其他批次。",
+  "tasks": "S3-11、22、23、28"
+ },
+ {
+  "id": "P14",
+  "title": "回收站与归档",
+  "lead": "进入页面就知道记录会保留多久",
+  "path": "侧栏 → 回收站",
+  "a": [
+   [
+    "回收站",
+    "验证/界面对照/recycle.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "清单入口",
+    "验证/界面对照/drawer.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "现版归档入口",
+    "../screens/phone_start.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P14_回收站已归档.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "回收站空页面明确提示移入 30 天后永久删除。未移动或恢复任何记录。",
+  "current": "P14 将已归档与回收站分开。现版首页已有已归档，删除档案仍是二次确认后永久删除。",
+  "proposal": "归档页解释补货可恢复。回收站才显示剩余保留天数与恢复入口。正式实现前，删除确认必须继续明确「永久删除」。",
+  "check": "归档不启动清理倒计时。删除后能恢复到原状态，30 天边界按原规格核验。第一阶段不能显示可找回的承诺。",
+  "tasks": "S3-09、10"
+ },
+ {
+  "id": "P15",
+  "title": "我的、导航与外观",
+  "lead": "设置页优先展示本机功能",
+  "path": "我的 → 应用功能 / 外观",
+  "a": [
+   [
+    "我的",
+    "验证/界面对照/settings.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "功能排序",
+    "验证/界面对照/navigation.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "主题外观",
+    "验证/界面对照/appearance.jpg",
+    "参考应用 · 实机"
+   ],
+   [
+    "数据入口",
+    "验证/界面对照/data.jpg",
+    "参考应用 · 实机"
+   ]
+  ],
+  "b": [
+   [
+    "现版我的",
+    "../screens/phone_settings.png",
+    "本项目 · 第一阶段实机"
+   ],
+   [
+    "原设计图",
+    "../reference/保质期管家_源码与需求文档/需求文档/页面图/P15_桌面小组件外观.png",
+    "本项目 · 原始线框图"
+   ]
+  ],
+  "observed": "参考应用允许启停和拖动常用入口，提示最多五个，多出的进入「更多」。外观页提供跟随系统、浅色、深色和主题图标。桌面组件未在系统桌面验证。",
+  "current": "现版「我的」只有临期判定、本地提醒和关于。P15 还规划主题、字号、导航和小组件。",
+  "proposal": "保留绿色与简体中文默认值。优先展示提醒状态、临期规则、数据管理，其次是录入偏好、字段和外观。去掉账号、会员和共享区域，隐藏的功能可从更多找回。",
+  "check": "重启后顺序、字号、主题仍有效。大字下每个入口可读。小组件单独实机检查刷新和跳转，不能以设置页截图代替。",
+  "tasks": "S3-14、15、27、31"
+ }
+];
+const $=id=>document.getElementById(id);
+let current=0;
+function fill(el,labels){el.replaceChildren(...labels.map((s,i)=>new Option(s,i)))}
+function change(i){location.hash=slides[(i+slides.length)%slides.length].id}
+function showImage(side){
+ const list=side?slides[current].b:slides[current].a;
+ const [label,url,kind]=list[Number($('choose'+side).value)];
+ const photo=$('img'+side);
+ photo.alt=kind+' · '+label;photo.src=url;$('kind'+side).textContent=kind;
+ $('caption'+side).textContent= (kind.includes('线框图')?'原始设计参考，点击查看标注。':kind.includes('预览')?'仅展示会员预览，未验证实际操作。':label+' · 点击放大')+(list.length>1?'　可切换 '+list.length+' 张':'');
+}
+function render(){
+ current=Math.max(0,slides.findIndex(s=>s.id===location.hash.slice(1)));
+ const s=slides[current]; $('index').textContent=s.id+'　'+s.title;$('count').textContent=(current+1)+' / '+slides.length;
+ $('picker').value=current;Array.from($('pages').children).forEach((b,i)=>b.setAttribute('aria-current',i===current?'true':'false'));
+ for (const k of ['lead','observed','current','proposal','tasks','check'])$(k).textContent=s[k];
+ $('route').textContent='参考应用路径　'+s.path;
+ [s.a,s.b].forEach((list,i)=>{fill($('choose'+i),list.map(x=>x[0]));$('choose'+i).disabled=list.length===1;showImage(i)});
+ window.scrollTo(0,0);
+}
+slides.forEach((s,i)=>{const b=document.createElement('button');const tag=document.createElement('span');tag.textContent=s.id;b.append(tag,s.title);b.onclick=()=>change(i);$('pages').append(b)});
+fill($('picker'),slides.map(s=>s.id+'　'+s.title));$('picker').onchange=e=>change(Number(e.target.value));
+for(const i of [0,1]){$('choose'+i).onchange=()=>showImage(i);$('zoom'+i).onclick=()=>{const p=$('img'+i);$('zoomLabel').textContent=p.alt;$('full').src=p.src;$('full').alt=p.alt;$('viewer').showModal();$('viewer').scrollTop=0}}
+$('close').onclick=()=>$('viewer').close();$('prev').onclick=()=>change(current-1);$('next').onclick=()=>change(current+1);
+window.addEventListener('hashchange',render);window.addEventListener('keydown',e=>{if($('viewer').open||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')change(current-1);if(e.key==='ArrowRight')change(current+1)});render();
+</script></body></html>

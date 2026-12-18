@@ -1,0 +1,12 @@
+S3QA PASS upgrade
+S3QA PASS rollback
+S3QA PASS portions
+S3QA PASS allocate
+S3QA PASS atomic
+S3QA PASS clock
+S3QA PASS cards
+S3QA PASS priority
+S3QA PASS backup
+S3QA PASS damaged
+S3QA PASS restoreFailure
+S3QA READY

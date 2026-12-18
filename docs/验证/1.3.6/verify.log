@@ -1,0 +1,12 @@
+Formatted 53 files (0 changed) in 1.04 seconds.
+No issues found! (ran in 3.9s)
+00:44 +216: All tests passed!
+BUILD SUCCESSFUL in 34s
+package: name='com.local.expiry' versionCode='11' versionName='1.3.6' platformBuildVersionName='14' platformBuildVersio
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='com.local.expiry.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+PASS ClassicLauncher -> MainActivity
+PASS OceanLauncher -> MainActivity
+Verified using v2 scheme (APK Signature Scheme v2): true

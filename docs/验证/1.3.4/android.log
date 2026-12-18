@@ -1,0 +1,27 @@
+com.local.expiry.OfflineTest tests=15 failures=0 errors=0 skipped=0
+blankImageDoesNotYieldCode
+repeatedEanInBothDirections
+csvBinary
+sameDaySuppressedNextDayAllowed
+invalidImageDimensions
+intervalOptions
+csvEncoding
+nextAlarmBeforeAndAtTime
+widgetCountsAndOrder
+testNotificationStillNeedsPermission
+scheduledBlocks
+widgetNoExpiry
+sampleLongEdgeAndBoundary
+csvTooLarge
+csvBrokenEncoding
+Warning: A newer version of androidx.core:core than 1.12.0 is available: 1.13.1 [GradleDependency]
+Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+Warning: This folder configuration (v21) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into drawable. [ObsoleteSdkInt]
+Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+Warning: The resource R.mipmap.ic_launcher_round appears to be unused [UnusedResources]
+Warning: Consider also using StorageManager#getAllocatableBytes and allocateBytes which will consider clearable cached data [UsableSpace]
+Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
+0 errors, 7 warnings
+BUILD SUCCESSFUL in 30s
+PASS QA build
+QA SHA-256 A3D3AC8686E066991787595DC1390B939245D58E29B73021976C79EAA6B4EB3A

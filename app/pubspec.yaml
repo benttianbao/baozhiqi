@@ -1,0 +1,21 @@
+name: expiry
+description: 保质期管家 • 离线库存与批次管理
+publish_to: none
+version: 1.3.8+13
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  sqflite: 2.3.3+1
+  crypto: 3.0.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  sqflite_common_ffi: 2.3.3
+  sqlite3: 2.4.6
+flutter:
+  uses-material-design: true

@@ -1,0 +1,149 @@
+Formatted 24 files (0 changed) in 0.75 seconds.
+No issues found! (ran in 3.2s)
+00:00 +0: loading app/test/boundaries_test.dart
+00:00 +0: app/test/boundaries_test.dart: S1-13 2023-01-31 加 1月
+00:00 +1: app/test/boundaries_test.dart: S1-13 2026-02-28 加 1天
+00:00 +2: app/test/boundaries_test.dart: S1-13 2024-02-29 加 4年
+00:00 +3: app/test/boundaries_test.dart: S1-13 2024-03-01 加 -1天
+00:00 +4: app/test/boundaries_test.dart: S1-13 2026-12-31 加 2月
+00:00 +5: app/test/boundaries_test.dart: S1-12 数量往返 0
+00:00 +6: app/test/boundaries_test.dart: S1-12 数量往返 0.000001
+00:00 +7: app/test/boundaries_test.dart: S1-12 数量往返 0.010001
+00:00 +8: app/test/boundaries_test.dart: S1-12 数量往返 1
+00:00 +9: app/test/boundaries_test.dart: S1-12 数量往返 1.2
+00:00 +10: app/test/boundaries_test.dart: S1-12 数量往返 12.3456
+00:00 +11: app/test/boundaries_test.dart: S1-12 数量往返 6000.9
+00:00 +12: app/test/boundaries_test.dart: S1-12 数量往返 9000000000
+00:00 +13: app/test/boundaries_test.dart: S1-20 扣减 1 ml 后原批与拆出批次守恒
+00:00 +14: app/test/boundaries_test.dart: S1-20 扣减 100 ml 后原批与拆出批次守恒
+00:00 +15: app/test/boundaries_test.dart: S1-20 扣减 249 ml 后原批与拆出批次守恒
+00:00 +16: app/test/boundaries_test.dart: S1-20 扣减 250 ml 后原批与拆出批次守恒
+00:00 +17: app/test/boundaries_test.dart: S1-20 扣减 251 ml 后原批与拆出批次守恒
+00:00 +18: app/test/boundaries_test.dart: S1-20 扣减 499 ml 后原批与拆出批次守恒
+00:00 +19: app/test/boundaries_test.dart: S1-20 扣减 500 ml 后原批与拆出批次守恒
+00:00 +20: app/test/boundaries_test.dart: S1-20 扣减 1499 ml 后原批与拆出批次守恒
+00:00 +21: app/test/boundaries_test.dart: S1-20 扣减 1500 ml 后原批与拆出批次守恒
+00:00 +22: app/test/boundaries_test.dart: S1-16 S1-31 重启后读取设置与新批次
+00:00 +23: app/test/boundaries_test.dart: S1-18 S1-22 拆分、丢弃、撤销与旧流水
+00:00 +24: app/test/boundaries_test.dart: S1-15 千批次同一事务重算
+00:00 +25: app/test/boundaries_test.dart: S1-07 S1-32 拒绝篡改基础单位
+00:00 +26: app/test/boundaries_test.dart: S1-21 无原到期日开启，按开封期计算
+00:00 +27: loading app/test/domain_test.dart
+00:01 +27: app/test/domain_test.dart: S1-14 模板 1 保质期 0
+00:01 +28: app/test/domain_test.dart: S1-14 模板 2 保质期 30
+00:01 +29: app/test/domain_test.dart: S1-14 模板 2 保质期 179
+00:01 +30: app/test/domain_test.dart: S1-14 模板 2 保质期 180
+00:01 +31: app/test/domain_test.dart: S1-14 模板 2 保质期 400
+00:01 +32: app/test/domain_test.dart: S1-14 模板 2 保质期 719
+00:01 +33: app/test/domain_test.dart: S1-14 模板 2 保质期 720
+00:01 +34: app/test/domain_test.dart: S1-14 模板 2 保质期 1000
+00:01 +35: app/test/domain_test.dart: S1-14 模板 3 保质期 10
+00:01 +36: app/test/domain_test.dart: S1-14 模板 3 保质期 15
+00:01 +37: app/test/domain_test.dart: S1-14 模板 3 保质期 16
+00:01 +38: app/test/domain_test.dart: S1-14 模板 3 保质期 20
+00:01 +39: app/test/domain_test.dart: S1-14 模板 3 保质期 29
+00:01 +40: app/test/domain_test.dart: S1-14 模板 3 保质期 30
+00:01 +41: app/test/domain_test.dart: S1-14 模板 3 保质期 60
+00:01 +42: app/test/domain_test.dart: S1-14 模板 3 保质期 89
+00:01 +43: app/test/domain_test.dart: S1-14 模板 3 保质期 90
+00:01 +44: app/test/domain_test.dart: S1-14 模板 3 保质期 120
+00:01 +45: app/test/domain_test.dart: S1-14 模板 3 保质期 179
+00:01 +46: app/test/domain_test.dart: S1-14 模板 3 保质期 180
+00:01 +47: app/test/domain_test.dart: S1-14 模板 3 保质期 300
+00:01 +48: app/test/domain_test.dart: S1-14 模板 3 保质期 364
+00:01 +49: app/test/domain_test.dart: S1-14 模板 3 保质期 365
+00:01 +50: app/test/domain_test.dart: S1-14 模板 3 保质期 800
+00:01 +51: app/test/domain_test.dart: S1-14 模板 4 保质期 200
+00:01 +52: app/test/domain_test.dart: S1-14 模板 4 保质期 600
+00:01 +53: app/test/domain_test.dart: S1-14 模板 5 保质期 90
+00:01 +54: app/test/domain_test.dart: S1-14 模板 5 保质期 0
+00:01 +55: app/test/domain_test.dart: S1-14 模板 5 保质期 -1
+00:01 +56: app/test/domain_test.dart: S1-13 日期
+00:01 +57: app/test/domain_test.dart: S1-14 边界
+00:01 +58: app/test/domain_test.dart: S1-15 非法区间
+00:01 +59: app/test/domain_test.dart: S1-12 换算与精度
+00:01 +60: app/test/domain_test.dart: S1-08 匹配
+00:01 +61: loading app/test/image_files_test.dart
+00:01 +61: app/test/image_files_test.dart: S1-09 清理商品副本可重试，保留原图及无关文件
+00:01 +62: loading app/test/inventory_test.dart
+00:02 +62: app/test/inventory_test.dart: S1-06 v1 迁移 19 条，注入异常 false
+00:02 +63: app/test/inventory_test.dart: S1-06 v1 迁移 19 条，注入异常 true
+00:02 +64: app/test/inventory_test.dart: S1-05 外键和数量约束
+00:02 +65: app/test/inventory_test.dart: S1-07 S1-11 S1-16 S1-18 S1-22 S1-33 新增到归档
+00:02 +66: app/test/inventory_test.dart: S1-17 S1-23 优先已开封再先到期，跳过过期
+00:02 +67: app/test/inventory_test.dart: S1-19 S1-21 整批开启不延长
+00:02 +68: app/test/inventory_test.dart: S1-20 自动拆分后撤销
+00:02 +69: app/test/inventory_test.dart: S1-32 事务中途失败回滚
+00:02 +70: app/test/inventory_test.dart: S1-15 S1-31 规则批量重算、重名、删除、设置
+00:02 +71: loading app/test/phase_test.dart
+00:02 +71: app/test/phase_test.dart: S2-01 业务规则、边界与流水核对
+00:03 +72: app/test/phase_test.dart: S2-02 业务规则、边界与流水核对
+00:03 +73: app/test/phase_test.dart: S2-15 业务规则、边界与流水核对
+00:03 +74: app/test/phase_test.dart: S2-03 业务规则、边界与流水核对
+00:03 +75: app/test/phase_test.dart: S2-04 业务规则、边界与流水核对
+00:03 +76: app/test/phase_test.dart: S2-05 业务规则、边界与流水核对
+00:03 +77: app/test/phase_test.dart: S2-06 业务规则、边界与流水核对
+00:03 +78: app/test/phase_test.dart: S2-07 业务规则、边界与流水核对
+00:03 +79: app/test/phase_test.dart: S2-16 业务规则、边界与流水核对
+00:03 +80: app/test/phase_test.dart: S2-13 业务规则、边界与流水核对
+00:03 +81: app/test/phase_test.dart: S2-17 业务规则、边界与流水核对
+00:03 +82: app/test/phase_test.dart: S2-08 业务规则、边界与流水核对
+00:03 +83: app/test/phase_test.dart: S2-18 业务规则、边界与流水核对
+00:03 +84: app/test/phase_test.dart: S2-19 业务规则、边界与流水核对
+00:03 +85: app/test/phase_test.dart: S2-20 业务规则、边界与流水核对
+00:03 +86: app/test/phase_test.dart: S2-21 业务规则、边界与流水核对
+00:03 +87: app/test/phase_test.dart: S2-22 业务规则、边界与流水核对
+00:03 +88: app/test/phase_test.dart: S2-23 业务规则、边界与流水核对
+00:03 +89: app/test/phase_test.dart: S2-09 业务规则、边界与流水核对
+00:03 +90: app/test/phase_test.dart: S2-10 业务规则、边界与流水核对
+00:03 +91: app/test/phase_test.dart: S2-11 业务规则、边界与流水核对
+00:03 +92: app/test/phase_test.dart: S2-12 业务规则、边界与流水核对
+00:03 +93: app/test/phase_test.dart: S2-24 业务规则、边界与流水核对
+00:03 +94: app/test/phase_test.dart: S2-14 业务规则、边界与流水核对
+00:04 +95: loading app/test/stage_ui_test.dart
+00:04 +95: app/test/stage_ui_test.dart: S2-08/22 长按菜单、全选半选、折叠与清除
+00:06 +96: app/test/stage_ui_test.dart: S2-22 复制预填并取消
+00:06 +97: app/test/stage_ui_test.dart: S2-18 未知码、取消和已有档案选择
+00:06 +98: app/test/stage_ui_test.dart: S2-19/20 出库 同码多批核对后取消
+00:07 +99: app/test/stage_ui_test.dart: S2-19/20 调整 同码多批核对后取消
+00:07 +100: app/test/stage_ui_test.dart: S2-24 扫码搜索不会入库
+00:07 +101: app/test/stage_ui_test.dart: S2-03/04/05 在筛选目录新增时继承文件夹位置标签
+00:07 +102: app/test/stage_ui_test.dart: S2 小屏界面 Filters Filters 
+00:07 +103: app/test/stage_ui_test.dart: S2 小屏界面 Manage Manage 文件夹
+00:07 +104: app/test/stage_ui_test.dart: S2 小屏界面 Manage Manage 空间
+00:07 +105: app/test/stage_ui_test.dart: S2 小屏界面 Overview Overview 
+00:08 +106: app/test/stage_ui_test.dart: S2 小屏界面 ShortcutsPage ShortcutsPage 
+00:08 +107: app/test/stage_ui_test.dart: S2 小屏界面 NodeEditor NodeEditor 
+00:08 +108: loading app/test/ui_test.dart
+00:08 +108: app/test/ui_test.dart: (setUpAll)
+00:08 +108: app/test/ui_test.dart: S1-04 S1-24/25/26/29 列表、展开、检索和切换
+00:10 +109: app/test/ui_test.dart: S1-27 S1-33 详情、扣减、撤销
+00:11 +110: app/test/ui_test.dart: S1-28 新增记录与日期切换
+00:11 +111: app/test/ui_test.dart: S1-10 模拟条码匹配添加新批次
+00:12 +112: app/test/ui_test.dart: S1-10 首页扫码，保存并继续扫同码只新增批次
+00:12 +113: app/test/ui_test.dart: S1-10 重扫同码保留日期模式，切换未知码不改原商品
+00:13 +114: app/test/ui_test.dart: S1-10 图片无条码或空白，保留手填信息
+00:13 +115: app/test/ui_test.dart: S1-30 拒绝通知权限不启用、不排程、不发送
+00:13 +116: app/test/ui_test.dart: S1-15 S1-31 设置与规则编辑器
+00:14 +117: app/test/ui_test.dart: S1-10 拒绝摄像头权限或取消，仍可手动录入
+00:14 +118: app/test/ui_test.dart: S1-09 相册取消不创建图片，封面顺序保存到商品
+00:15 +119: app/test/ui_test.dart: S1-09 图片前后移动、移除和扫码关联保留待保存图片
+00:15 +120: app/test/ui_test.dart: (tearDownAll)
+00:16 +120: loading app/test/upgrade_test.dart
+00:16 +120: app/test/upgrade_test.dart: S2-01 数据库 v2 升级、旧快照和回滚 failure=false
+00:16 +121: app/test/upgrade_test.dart: S2-01 数据库 v2 升级、旧快照和回滚 failure=true
+00:16 +122: app/test/upgrade_test.dart: S2-02/08/11 流水写入末端失败时回滚库存与盘点状态
+00:16 +123: All tests passed!
+> Task :app:testReleaseUnitTest
+BUILD SUCCESSFUL in 36s
+package: name='com.local.expiry' versionCode='4' versionName='1.2.0'
+sdkVersion:'26'
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='com.local.expiry.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+launchable-activity: name='com.local.expiry.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+Verified using v2 scheme (APK Signature Scheme v2): true
+Number of signers: 1
+PASS dist/expiry-1.2.0-android.apk A9D5459246D59E514EE65ACE4301BCBD576E2D6B5FC48F58C2CAED6A2E856C31

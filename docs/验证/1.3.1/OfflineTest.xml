@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.local.expiry.OfflineTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-16T16:22:54" time="0.075">
+  <properties />
+  <testcase name="blankImageDoesNotYieldCode" classname="com.local.expiry.OfflineTest" time="0.038" />
+  <testcase name="repeatedEanInBothDirections" classname="com.local.expiry.OfflineTest" time="0.035" />
+  <testcase name="sameDaySuppressedNextDayAllowed" classname="com.local.expiry.OfflineTest" time="0.001" />
+  <testcase name="invalidImageDimensions" classname="com.local.expiry.OfflineTest" time="0.001" />
+  <testcase name="nextAlarmBeforeAndAtTime" classname="com.local.expiry.OfflineTest" time="0.0" />
+  <testcase name="testNotificationStillNeedsPermission" classname="com.local.expiry.OfflineTest" time="0.0" />
+  <testcase name="sampleLongEdgeAndBoundary" classname="com.local.expiry.OfflineTest" time="0.0" />
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

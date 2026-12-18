@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_panel" android:orientation="vertical" android:paddingHorizontal="12dp" android:paddingVertical="7dp">
+    <TextView android:id="@+id/widget_title" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:ellipsize="end" android:singleLine="true" android:text="@string/widget_today" android:textColor="#215F39" android:textSize="15sp" android:textStyle="bold" />
+    <TextView android:id="@+id/widget_summary" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:ellipsize="end" android:singleLine="true" android:text="@string/widget_empty" android:textColor="#76420C" android:textSize="13sp" android:textStyle="bold" />
+    <TextView android:id="@+id/widget_line0" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:ellipsize="end" android:singleLine="true" android:text="" android:textColor="#203A2A" android:textSize="13sp" />
+    <TextView android:id="@+id/widget_line1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:ellipsize="end" android:singleLine="true" android:text="" android:textColor="#203A2A" android:textSize="13sp" />
+    <TextView android:id="@+id/widget_line2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:ellipsize="end" android:singleLine="true" android:text="" android:textColor="#203A2A" android:textSize="13sp" />
+</LinearLayout>

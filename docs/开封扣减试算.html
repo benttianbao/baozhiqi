@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>保质期管家 · 开封扣减试算</title>
+<style>
+*{box-sizing:border-box}body,button,input,select{font:15px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#193e32}body{margin:0;background:#f3f6f2}header{background:#113e32;color:white}header div,main{max-width:1120px;margin:auto;padding:18px 28px}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header b{font-size:18px}header span{font-size:13px;color:#c4e8d9}main{padding-top:26px}h1,h2,p{margin:0}h1{font-size:29px;line-height:1.35;letter-spacing:-.6px}h2{font-size:17px}p,small,.sub{color:#597368;font-size:13px}.note{margin:6px 0 21px}button,input,select{background:white;border:1px solid #ccdbd3;border-radius:9px;padding:9px 12px;min-width:0}button{cursor:pointer}button:hover:enabled{background:#eff8f1}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b8893d}button:disabled{opacity:.48;cursor:default}.layout{display:grid;grid-template-columns:325px minmax(0,1fr);gap:18px;align-items:start}section{background:white;border:1px solid #dae5dd;border-radius:16px;padding:20px;min-width:0}.metrics{background:#e6f3e9;display:grid;grid-template-columns:repeat(3,1fr);border-radius:12px;margin:18px 0;padding:14px 18px;gap:8px}.metrics b{font-size:25px;display:block;font-variant-numeric:tabular-nums}.metrics span{font-size:13px}.metrics b:after{content:" ml";font-size:12px;font-weight:400}.link{color:#22694f;background:transparent;border:0;padding:5px 3px;font-size:13px}.stack{display:grid;gap:10px}.wide{width:100%;margin:5px 0 13px}#need{font-size:23px;font-weight:bold;padding:9px 14px}.examples{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.examples button{font-size:12px;padding:6px 10px}.line{height:1px;background:#e4eae6;margin:18px 0}.priority{display:flex;gap:5px;align-items:center}.priority span{flex:1}.priority b{width:24px;height:24px;text-align:center;border-radius:50%;background:#e5f4eb;color:#186a4f}.priority button{font-size:16px;line-height:1.2;padding:6px 10px}#sort{margin:14px 0}.message{padding:12px 14px;margin:14px 0 10px;background:#edf6ef;color:#184a38;font-weight:600;border-radius:9px;min-height:48px;overflow-wrap:anywhere}.message.err{color:#8a3820;background:#fff0e5}.item{display:grid;grid-template-columns:1.6fr .8fr 88px .8fr;align-items:center;gap:9px;border-bottom:1px solid #edf0ee;padding:11px 0}.item>span:not(:first-child){text-align:right}.item small{display:block;font-size:12px}.item input{width:100%;text-align:right;font-variant-numeric:tabular-nums;padding:7px 8px}.item input:disabled{color:#789087;background:#f6f7f6}.item input[aria-invalid=true]{border-color:#bd5421;background:#fff4ed}.label{font-size:12px;color:#5b7267}.bar{height:5px;background:#e1ebe5;border-radius:4px;display:block;overflow:hidden;margin:6px 0 0 auto;max-width:80px}.bar i{display:block;height:100%;background:#24825b}.tag{display:inline-block;font-size:12px;color:#226247;background:#e4f3e9;padding:3px 9px;border-radius:20px}.expired{color:#9e4632}.cta{background:#166343;color:white;font-weight:600;border-color:#166343;min-width:135px}.cta:hover:enabled{background:#125438}.actions{margin-top:16px;flex-wrap:wrap}.foot{margin-top:17px}#log{font-size:13px;margin-top:10px;white-space:pre-line}.intro{display:flex;align-items:center;justify-content:space-between;gap:10px}#clear{white-space:nowrap}
+@media(max-width:850px){.layout{grid-template-columns:1fr}main,header div{padding:14px 16px}section{padding:16px}.note{margin:5px 0 14px}h1{font-size:24px}header b{font-size:16px}.priority button{padding:6px 13px}.line{margin:11px 0}.examples{margin-bottom:12px}}
+@media(max-width:540px){header span{font-size:11px}main{padding:14px 10px}h1{font-size:20px}button,input,select{font-size:14px}section{padding:13px}.metrics{padding:10px;margin:12px 0}.metrics b{font-size:20px}.item{grid-template-columns:1.5fr .73fr 68px .7fr;gap:5px;font-size:13px}.item small{font-size:11px}.item input{font-size:14px;padding:7px 3px}.item.label{font-size:11px}.actions{gap:6px}.cta{min-width:96px}.examples button{padding:6px}.row{gap:6px}.sub{font-size:12px}}
+</style></head>
+<body>
+<header><div><b>保质期管家</b><span>交互示例　/　仅本页生效</span></div></header>
+<main>
+<div class="intro"><h1>鲜奶该先用哪一盒？</h1><button id="clear">重置示例</button></div>
+<p class="note">试算日为 2026 年 12 月 16 日。每盒 250 ml。所有数据都是示例，不读取手机库存，刷新即可还原。</p>
+<div class="layout">
+<section>
+<div class="row"><h2>消耗数量</h2><small>单位为 ml</small></div>
+<input class="wide" id="need" inputmode="numeric" aria-label="消耗数量，毫升" value="120" maxlength="6">
+<div class="examples"><button data-n="120">120 ml</button><button data-n="300">300 ml</button><button data-n="530">全部可用</button><button data-n="531">超量测试</button></div>
+<label for="scope"><b>允许扣减的范围</b></label><select id="scope" class="wide"></select>
+<div class="line"></div>
+<div class="row"><h2>开封份的优先级</h2><button class="link" id="reset">恢复默认</button></div>
+<p>从上往下比较，相同时看下一项。</p><div class="stack" id="sort"></div>
+<p>先用已开封的份，再用未开封库存。已过期的份始终跳过。</p>
+</section>
+<section>
+<div class="row"><h2>本次分配</h2><span class="tag" id="mode">自动推荐</span></div>
+<div class="metrics"><span>总实存<b id="total"></b></span><span>可消耗<b id="eligible"></b></span><span>预计可用余量<b id="left"></b></span></div>
+<div class="row"><div class="sub">直接编辑「本次扣减」可手动分配</div><button class="link" id="auto">恢复推荐</button></div>
+<div id="rows"></div>
+<div class="message" role="status" id="message"></div>
+<p id="hint"></p>
+<div class="row actions"><button id="undo" disabled>撤销上次试算</button><button id="commit" class="cta">确认试算</button></div>
+<div id="log" aria-live="polite"></div>
+</section></div>
+<p class="foot">示例仅演示整毫升、已知分份与单空间。变更消耗量、范围或优先级会重新计算建议。确认试算后可查看每份余额，撤销可恢复上次操作。</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const initial=[
+{id:'甲',qty:150,expiry:18,opened:13},
+{id:'乙',qty:100,expiry:18,opened:14},
+{id:'丙',qty:30,expiry:19,opened:15},
+{id:'丁',qty:50,expiry:15,opened:12},
+{id:'戊',qty:250,expiry:22,opened:null}
+];
+const labels={expiry:'到期时间早',qty:'剩余量少',opened:'开封时间早'};
+let rows,order,prior,manual=false,plan={},eligible=[],limit=0;
+const available=r=>r.qty>0&&r.expiry>=16;
+const sum=xs=>xs.reduce((a,b)=>a+b.qty,0);
+const formatDate=d=>'12 月 '+d+' 日';
+function compare(a,b){
+ const rank=Number(a.opened===null)-Number(b.opened===null);
+ if(rank)return rank;
+ for(const key of a.opened===null?['expiry']:order){const n=a[key]-b[key];if(n)return n}
+ return initial.findIndex(x=>x.id===a.id)-initial.findIndex(x=>x.id===b.id);
+}
+function move(i,d){const j=i+d;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];renderSort();recommend()}
+function renderSort(){
+ $('sort').replaceChildren();
+ order.forEach((k,i)=>{
+ const row=document.createElement('div');row.className='priority';
+ row.innerHTML='<b>'+(i+1)+'</b><span>'+labels[k]+'</span>';
+ for(const d of [-1,1]){
+ const b=document.createElement('button');b.textContent=d<0?'↑':'↓';b.setAttribute('aria-label',(d<0?'上移':'下移')+labels[k]);b.disabled=i+d<0||i+d>2;b.onclick=()=>move(i,d);row.append(b)
+ }$('sort').append(row)
+ })
+}
+function renderScope(selected='*'){
+ $('scope').replaceChildren(new Option('本商品全部可用库存','*'));
+ rows.filter(available).forEach(r=>$('scope').add(new Option('只用'+r.id+' · 剩 '+r.qty+' ml',r.id)));
+ $('scope').value=rows.some(r=>available(r)&&r.id===selected)?selected:'*';
+}
+function parse(s){return /^\d+$/.test(s.trim())?Number(s):NaN}
+function recommend(){
+ manual=false;plan={};
+ eligible=rows.filter(r=>available(r)&&($('scope').value==='*'||$('scope').value===r.id)).sort(compare);
+ limit=sum(eligible);
+ let need=parse($('need').value);
+ for(const r of eligible){const take=need>0&&need<=limit?Math.min(r.qty,need):0;plan[r.id]=take;need-=take}
+ const display=eligible.concat(rows.filter(r=>!eligible.includes(r)));
+ $('rows').innerHTML='<div class="item label"><span>包装与到期日</span><span>余量</span><span>本次扣减</span><span>扣后</span></div>';
+ for(const r of display){
+  const line=document.createElement('div');line.className='item';const active=eligible.includes(r);
+  const state=!r.qty?'已用完':r.expiry<16?'已过期':r.opened===null?'未开封':'已开封';
+  line.innerHTML='<span><strong>'+r.id+' · '+state+'</strong><small>'+formatDate(r.expiry)+'到期</small>'+(r.opened?'<small>'+formatDate(r.opened)+'开封</small>':'')+'</span><span>'+r.qty+'</span><input id="take'+r.id+'" aria-label="'+r.id+'本次扣减毫升" inputmode="numeric" maxlength="6" value="'+(plan[r.id]||0)+'"><span><b id="after'+r.id+'"></b><span class="bar"><i id="bar'+r.id+'"></i></span></span>';
+  if(state==='已过期')line.classList.add('expired');
+  const input=line.querySelector('input');input.disabled=!active;
+  input.oninput=()=>{manual=true;plan[r.id]=input.value.trim()===''?0:parse(input.value);validate()};
+  $('rows').append(line);
+ }
+ validate()
+}
+function validate(){
+ const q=parse($('need').value);let used=0;let err='';const lines=[];
+ if(!Number.isSafeInteger(q)||q<=0)err='请输入大于零的整毫升数。';
+ else if(q>limit)err='当前范围只有 '+limit+' ml，还差 '+(q-limit)+' ml。';
+ for(const r of rows){
+  const v=plan[r.id]??0;const ok=Number.isSafeInteger(v)&&v>=0&&v<=r.qty&&(!v||eligible.includes(r));
+  if(!ok&&!err)err=r.id+' 的扣减量无效，请输入 0 至 '+r.qty+' ml 的整数。';
+  $('take'+r.id).setAttribute('aria-invalid',String(!ok));
+  $('after'+r.id).textContent=ok?r.qty-v:'—';
+  $('bar'+r.id).style.width=(ok&&r.qty?100*(r.qty-v)/r.qty:0)+'%';used+=v
+ }
+ if(!err&&used!==q)err='当前分配 '+used+' ml，应为 '+q+' ml，请调整。';
+ for(const r of eligible){if(plan[r.id])lines.push(r.id+' 扣 '+plan[r.id]+' ml')}
+ $('mode').textContent=manual?'手动分配':'自动推荐';
+ $('total').textContent=sum(rows);$('eligible').textContent=sum(rows.filter(available));
+ $('left').textContent=err?'—':sum(rows.filter(available))-q;
+ $('message').className='message'+(err?' err':'');$('message').textContent=err||lines.join(' → ');
+ $('hint').textContent=err?'修正后才能确认，库存尚未变动。':manual?'本次修改不会改变默认顺序。':eligible.some(r=>r.opened===null&&plan[r.id]>0&&plan[r.id]<r.qty)?'未开封包装将自动开封，余量独立保留。':'丁已过期，50 ml 计入实存，不参与扣减。';
+ $('commit').disabled=!!err;$('undo').disabled=!prior;
+ return !err
+}
+function apply(){
+ if(!validate())return;
+ const text=$('message').textContent;
+ prior={rows:rows.map(r=>({...r})),scope:$('scope').value,need:$('need').value};
+ for(const r of rows){const v=plan[r.id]||0;r.qty-=v;if(r.opened===null&&r.qty>0&&v>0)r.opened=16}
+ $('log').textContent='上次试算已完成　'+text+'。当前可用 '+sum(rows.filter(available))+' ml。';
+ $('need').value='';renderScope();recommend();
+ $('message').className='message';$('message').textContent='已更新示例余额，可撤销或输入新的数量。';$('hint').textContent='仅本页示例发生变化。'
+}
+function restore(){if(!prior)return;rows=prior.rows;renderScope(prior.scope);$('need').value=prior.need;prior=null;$('log').textContent='已撤销上次试算，包装和余额已恢复。';recommend()}
+function reset(){order=Object.keys(labels);renderSort();recommend()}
+function init(){rows=initial.map(r=>({...r}));prior=null;$('need').value='120';$('log').textContent='';renderScope();reset()}
+$('need').oninput=recommend;$('scope').onchange=recommend;$('reset').onclick=reset;$('auto').onclick=recommend;$('clear').onclick=init;$('commit').onclick=apply;$('undo').onclick=restore;
+document.querySelectorAll('[data-n]').forEach(el=>el.onclick=()=>{$('need').value=el.dataset.n==='530'?limit:el.dataset.n==='531'?limit+1:el.dataset.n;recommend()});init();
+</script></body></html>

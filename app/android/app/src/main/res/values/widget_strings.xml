@@ -1,0 +1,9 @@
+<resources>
+    <string name="widget_outline">库存概览</string>
+    <string name="widget_active">在用</string>
+    <string name="widget_near">临期</string>
+    <string name="widget_expired">已过期</string>
+    <string name="widget_archived">已归档</string>
+    <string name="widget_today">今日</string>
+    <string name="widget_empty">还没有记录</string>
+</resources>

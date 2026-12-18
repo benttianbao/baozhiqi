@@ -1,0 +1,16 @@
+00:00 +0: loading app/test/ui_test.dart
+00:00 +0: app/test/ui_test.dart: (setUpAll)
+00:00 +0: app/test/ui_test.dart: S3-27 入口顺序和六宫格，浅色与深色显示
+00:02 +1: app/test/ui_test.dart: (tearDownAll)
+00:02 +1: loading app/test/entry_ui_test.dart
+00:03 +1: app/test/entry_ui_test.dart: S3-15/27 调序、特大字号与长按直达，返回未新增
+00:04 +2: app/test/entry_ui_test.dart: S3-11/22 跨分类暂时隐藏已填字段，恢复原值
+00:05 +3: app/test/entry_ui_test.dart: S3-23 日期输入、部分日期、日历切换和取消
+00:06 +4: app/test/entry_ui_test.dart: S3-25 关联扫码格式仅影响待保存草稿
+00:06 +5: app/test/entry_ui_test.dart: S3-04/05 文件选择取消、映射、错误预览、取消导入和空导出
+00:06 +6: app/test/entry_ui_test.dart: S3-08 默认关闭、目录取消、授权失效、失败和关闭
+00:06 +7: app/test/entry_ui_test.dart: S3-31 深浅模式及跟随系统，六种主题色重读
+00:07 +8: app/test/entry_ui_test.dart: S3-23 保存并继续沿用关联范围，禁用后不带入
+00:07 +9: app/test/entry_ui_test.dart: S3-04 点击确认只写入合法行，返回结果页不重复写入
+00:07 +10: app/test/entry_ui_test.dart: S3-32 清理缓存不改库存，且仅发出清理请求
+00:07 +11: All tests passed!

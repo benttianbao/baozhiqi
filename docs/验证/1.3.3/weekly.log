@@ -1,0 +1,8 @@
+Service: com.local.expiry.qa/com.local.expiry.ScheduledBackup
+PERIODIC: interval=+7d0h0m0s0ms flex=+7d0h0m0s0ms
+PERSISTED
+Last successful run: 2026-12-19 00:33:48
+-2m31s032ms START-P: job 8701 com.local.expiry.qa/com.local.expiry.ScheduledBackup
+-2m30s821ms    STOP: job 8701 com.local.expiry.qa/com.local.expiry.ScheduledBackup app called jobFinished
+-29s735ms START-P: job 8701 com.local.expiry.qa/com.local.expiry.ScheduledBackup
+-29s552ms    STOP: job 8701 com.local.expiry.qa/com.local.expiry.ScheduledBackup app called jobFinished

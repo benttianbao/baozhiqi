@@ -1,0 +1,16 @@
+*.log
+app/.dart_tool/
+app/.idea/
+app/android/.gradle/
+app/android/local.properties
+app/build/
+*.keystore
+*.jks
+screens/device.png
+screens/preview.png
+dist/
+!docs/验证/**/*.log
+*.bzq
+*.p12
+*.mobileprovision
+__pycache__/

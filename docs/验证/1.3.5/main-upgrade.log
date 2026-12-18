@@ -1,0 +1,16 @@
+PASS 1.3.1+6 to 1.3.5+10 in-place update. Original firstInstallTime unchanged.
+PASS old archive matches previous device APK SHA256; v2 signing certificate matched for upgrade.
+PASS device SHA256 15FA1F7D3ABBA550D34593FB66D08422466B8BCC0F6097427749160F43093CC1
+package: name='com.local.expiry' versionCode='10' versionName='1.3.5' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'26'
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='com.local.expiry.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+launchable-activity: name='com.local.expiry.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+PASS no INTERNET permission
+Status: ok
+LaunchState: COLD
+Activity: com.local.expiry/.MainActivity
+TotalTime: 455

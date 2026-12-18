@@ -1,0 +1,13 @@
+Formatted 53 files (0 changed) in 1.24 seconds.
+No issues found! (ran in 3.8s)
+00:42 +217: All tests passed!
+BUILD SUCCESSFUL in 6s
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='com.local.expiry.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+PASS ClassicLauncher -> MainActivity
+PASS OceanLauncher -> MainActivity
+Verified using v2 scheme (APK Signature Scheme v2): true
+0 errors, 7 warnings
+<testsuite name="com.local.expiry.OfflineTest" tests="16" skipped="0" failures="0" errors="0" 

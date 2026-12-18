@@ -1,0 +1,205 @@
+Formatted 41 files (0 changed) in 0.94 seconds.
+No issues found! (ran in 3.8s)
+00:00 +0: loading app/test/archive_ui_test.dart
+00:00 +0: app/test/archive_ui_test.dart: S3-28/29 小屏填写商品资料、购入费用并增加使用次数
+00:02 +1: app/test/archive_ui_test.dart: S3-28 仅修改资料保留已有明确时刻，取消编辑不写流水
+00:02 +2: app/test/archive_ui_test.dart: S3-02/03 总览与流水下钻、趋势和未计价明细
+00:02 +3: app/test/archive_ui_test.dart: S3-09/10 归档、移入回收站、取消清空、恢复原归档和余量
+00:03 +4: app/test/archive_ui_test.dart: S3-01/30 月历当天、空月、回到今天、事件定位
+00:03 +5: app/test/archive_ui_test.dart: S3-16 计算回填与手动条码历史关联保留日期
+00:03 +6: loading app/test/boundaries_test.dart
+00:04 +6: app/test/boundaries_test.dart: S1-13 2023-01-31 加 1月
+00:04 +7: app/test/boundaries_test.dart: S1-13 2026-02-28 加 1天
+00:04 +8: app/test/boundaries_test.dart: S1-13 2024-02-29 加 4年
+00:04 +9: app/test/boundaries_test.dart: S1-13 2024-03-01 加 -1天
+00:04 +10: app/test/boundaries_test.dart: S1-13 2026-12-31 加 2月
+00:04 +11: app/test/boundaries_test.dart: S1-12 数量往返 0
+00:04 +12: app/test/boundaries_test.dart: S1-12 数量往返 0.000001
+00:04 +13: app/test/boundaries_test.dart: S1-12 数量往返 0.010001
+00:04 +14: app/test/boundaries_test.dart: S1-12 数量往返 1
+00:04 +15: app/test/boundaries_test.dart: S1-12 数量往返 1.2
+00:04 +16: app/test/boundaries_test.dart: S1-12 数量往返 12.3456
+00:04 +17: app/test/boundaries_test.dart: S1-12 数量往返 6000.9
+00:04 +18: app/test/boundaries_test.dart: S1-12 数量往返 9000000000
+00:04 +19: app/test/boundaries_test.dart: S1-20 扣减 1 ml 后原批与拆出批次守恒
+00:04 +20: app/test/boundaries_test.dart: S1-20 扣减 100 ml 后原批与拆出批次守恒
+00:04 +21: app/test/boundaries_test.dart: S1-20 扣减 249 ml 后原批与拆出批次守恒
+00:04 +22: app/test/boundaries_test.dart: S1-20 扣减 250 ml 后原批与拆出批次守恒
+00:04 +23: app/test/boundaries_test.dart: S1-20 扣减 251 ml 后原批与拆出批次守恒
+00:04 +24: app/test/boundaries_test.dart: S1-20 扣减 499 ml 后原批与拆出批次守恒
+00:04 +25: app/test/boundaries_test.dart: S1-20 扣减 500 ml 后原批与拆出批次守恒
+00:04 +26: app/test/boundaries_test.dart: S1-20 扣减 1499 ml 后原批与拆出批次守恒
+00:04 +27: app/test/boundaries_test.dart: S1-20 扣减 1500 ml 后原批与拆出批次守恒
+00:04 +28: app/test/boundaries_test.dart: S1-16 S1-31 重启后读取设置与新批次
+00:04 +29: app/test/boundaries_test.dart: S1-18 S1-22 拆分、丢弃、撤销与旧流水
+00:04 +30: app/test/boundaries_test.dart: S1-15 千批次同一事务重算
+00:05 +31: app/test/boundaries_test.dart: S1-07 S1-32 拒绝篡改基础单位
+00:05 +32: app/test/boundaries_test.dart: S1-21 无原到期日开启，按开封期计算
+00:05 +33: loading app/test/costs_test.dart
+00:05 +33: app/test/costs_test.dart: S3-28 商品评分与两种价格独立校验
+00:05 +34: app/test/costs_test.dart: S3-29 单价和成本按购入量，日均含购买当天
+00:05 +35: app/test/costs_test.dart: S3-29 未知数量、日期、次数、无价格、无效除数
+00:05 +36: app/test/costs_test.dart: S3-29 分份库存价值、旧单价、回收和币种隔离
+00:05 +37: loading app/test/domain_test.dart
+00:06 +37: app/test/domain_test.dart: S1-14 模板 1 保质期 0
+00:06 +38: app/test/domain_test.dart: S1-14 模板 2 保质期 30
+00:06 +39: app/test/domain_test.dart: S1-14 模板 2 保质期 179
+00:06 +40: app/test/domain_test.dart: S1-14 模板 2 保质期 180
+00:06 +41: app/test/domain_test.dart: S1-14 模板 2 保质期 400
+00:06 +42: app/test/domain_test.dart: S1-14 模板 2 保质期 719
+00:06 +43: app/test/domain_test.dart: S1-14 模板 2 保质期 720
+00:06 +44: app/test/domain_test.dart: S1-14 模板 2 保质期 1000
+00:06 +45: app/test/domain_test.dart: S1-14 模板 3 保质期 10
+00:06 +46: app/test/domain_test.dart: S1-14 模板 3 保质期 15
+00:06 +47: app/test/domain_test.dart: S1-14 模板 3 保质期 16
+00:06 +48: app/test/domain_test.dart: S1-14 模板 3 保质期 20
+00:06 +49: app/test/domain_test.dart: S1-14 模板 3 保质期 29
+00:06 +50: app/test/domain_test.dart: S1-14 模板 3 保质期 30
+00:06 +51: app/test/domain_test.dart: S1-14 模板 3 保质期 60
+00:06 +52: app/test/domain_test.dart: S1-14 模板 3 保质期 89
+00:06 +53: app/test/domain_test.dart: S1-14 模板 3 保质期 90
+00:06 +54: app/test/domain_test.dart: S1-14 模板 3 保质期 120
+00:06 +55: app/test/domain_test.dart: S1-14 模板 3 保质期 179
+00:06 +56: app/test/domain_test.dart: S1-14 模板 3 保质期 180
+00:06 +57: app/test/domain_test.dart: S1-14 模板 3 保质期 300
+00:06 +58: app/test/domain_test.dart: S1-14 模板 3 保质期 364
+00:06 +59: app/test/domain_test.dart: S1-14 模板 3 保质期 365
+00:06 +60: app/test/domain_test.dart: S1-14 模板 3 保质期 800
+00:06 +61: app/test/domain_test.dart: S1-14 模板 4 保质期 200
+00:06 +62: app/test/domain_test.dart: S1-14 模板 4 保质期 600
+00:06 +63: app/test/domain_test.dart: S1-14 模板 5 保质期 90
+00:06 +64: app/test/domain_test.dart: S1-14 模板 5 保质期 0
+00:06 +65: app/test/domain_test.dart: S1-14 模板 5 保质期 -1
+00:06 +66: app/test/domain_test.dart: S1-13 日期
+00:06 +67: app/test/domain_test.dart: S1-14 边界
+00:06 +68: app/test/domain_test.dart: S1-15 非法区间
+00:06 +69: app/test/domain_test.dart: S1-12 换算与精度
+00:06 +70: app/test/domain_test.dart: S1-08 匹配
+00:06 +71: loading app/test/image_files_test.dart
+00:06 +71: app/test/image_files_test.dart: S1-09 清理商品副本可重试，保留原图及无关文件
+00:06 +72: loading app/test/inventory_test.dart
+00:07 +72: app/test/inventory_test.dart: S1-06 v1 迁移 19 条，注入异常 false
+00:07 +73: app/test/inventory_test.dart: S1-06 v1 迁移 19 条，注入异常 true
+00:07 +74: app/test/inventory_test.dart: S1-05 外键和数量约束
+00:07 +75: app/test/inventory_test.dart: S1-07 S1-11 S1-16 S1-18 S1-22 S1-33 新增到归档
+00:07 +76: app/test/inventory_test.dart: S1-17 S1-23 优先已开封再先到期，跳过过期
+00:07 +77: app/test/inventory_test.dart: S1-19 S1-21 整批开启不延长
+00:07 +78: app/test/inventory_test.dart: S1-20 自动拆分后撤销
+00:07 +79: app/test/inventory_test.dart: S1-32 事务中途失败回滚
+00:07 +80: app/test/inventory_test.dart: S1-15 S1-31 规则批量重算、重名、删除、设置
+00:07 +81: loading app/test/phase_test.dart
+00:08 +81: app/test/phase_test.dart: S2-01 业务规则、边界与流水核对
+00:08 +82: app/test/phase_test.dart: S2-02 业务规则、边界与流水核对
+00:08 +83: app/test/phase_test.dart: S2-15 业务规则、边界与流水核对
+00:08 +84: app/test/phase_test.dart: S2-03 业务规则、边界与流水核对
+00:08 +85: app/test/phase_test.dart: S2-04 业务规则、边界与流水核对
+00:08 +86: app/test/phase_test.dart: S2-05 业务规则、边界与流水核对
+00:08 +87: app/test/phase_test.dart: S2-06 业务规则、边界与流水核对
+00:08 +88: app/test/phase_test.dart: S2-07 业务规则、边界与流水核对
+00:08 +89: app/test/phase_test.dart: S2-16 业务规则、边界与流水核对
+00:08 +90: app/test/phase_test.dart: S2-13 业务规则、边界与流水核对
+00:09 +91: app/test/phase_test.dart: S2-17 业务规则、边界与流水核对
+00:09 +92: app/test/phase_test.dart: S2-08 业务规则、边界与流水核对
+00:09 +93: app/test/phase_test.dart: S2-18 业务规则、边界与流水核对
+00:09 +94: app/test/phase_test.dart: S2-19 业务规则、边界与流水核对
+00:09 +95: app/test/phase_test.dart: S2-20 业务规则、边界与流水核对
+00:09 +96: app/test/phase_test.dart: S2-21 业务规则、边界与流水核对
+00:09 +97: app/test/phase_test.dart: S2-22 业务规则、边界与流水核对
+00:09 +98: app/test/phase_test.dart: S2-23 业务规则、边界与流水核对
+00:09 +99: app/test/phase_test.dart: S2-09 业务规则、边界与流水核对
+00:09 +100: app/test/phase_test.dart: S2-10 业务规则、边界与流水核对
+00:09 +101: app/test/phase_test.dart: S2-11 业务规则、边界与流水核对
+00:09 +102: app/test/phase_test.dart: S2-12 业务规则、边界与流水核对
+00:09 +103: app/test/phase_test.dart: S2-24 业务规则、边界与流水核对
+00:09 +104: app/test/phase_test.dart: S2-14 业务规则、边界与流水核对
+00:09 +105: loading app/test/stage_ui_test.dart
+00:10 +105: app/test/stage_ui_test.dart: S2-08/22 长按菜单、全选半选、折叠与清除
+00:11 +106: app/test/stage_ui_test.dart: S2-22 复制预填并取消
+00:12 +107: app/test/stage_ui_test.dart: S2-18 未知码、取消和已有档案选择
+00:12 +108: app/test/stage_ui_test.dart: S2-19/20 出库 同码多批核对后取消
+00:12 +109: app/test/stage_ui_test.dart: S2-19/20 调整 同码多批核对后取消
+00:12 +110: app/test/stage_ui_test.dart: S2-18 同码补货后停在结果页，主动继续后才可新增批次
+00:13 +111: app/test/stage_ui_test.dart: S2-19 超量失败、定向部分出库和整批归档
+00:14 +112: app/test/stage_ui_test.dart: S2-20 未知码、无效数字、改余量和撤销
+00:14 +113: app/test/stage_ui_test.dart: S2-10 扫码盘点只接受首次录入，手动修正不立即写库存
+00:14 +114: app/test/stage_ui_test.dart: S2-24 扫码搜索不会入库
+00:14 +115: app/test/stage_ui_test.dart: S2-03/04/05 在筛选目录新增时继承文件夹位置标签
+00:15 +116: app/test/stage_ui_test.dart: S2 小屏界面 Filters Filters 
+00:15 +117: app/test/stage_ui_test.dart: S2 小屏界面 Manage Manage 文件夹
+00:15 +118: app/test/stage_ui_test.dart: S2 小屏界面 Manage Manage 空间
+00:15 +119: app/test/stage_ui_test.dart: S2 小屏界面 Overview Overview 
+00:15 +120: app/test/stage_ui_test.dart: S2 小屏界面 ShortcutsPage ShortcutsPage 
+00:15 +121: app/test/stage_ui_test.dart: S2 小屏界面 NodeEditor NodeEditor 
+00:15 +122: loading app/test/third_test.dart
+00:15 +122: app/test/third_test.dart: S3 upgrade
+00:16 +123: app/test/third_test.dart: S3 rollback
+00:16 +124: app/test/third_test.dart: S3 portions
+00:16 +125: app/test/third_test.dart: S3 allocate
+00:16 +126: app/test/third_test.dart: S3 atomic
+00:16 +127: app/test/third_test.dart: S3 clock
+00:16 +128: app/test/third_test.dart: S3 cards
+00:16 +129: app/test/third_test.dart: S3 priority
+00:16 +130: app/test/third_test.dart: S3 backup
+00:17 +131: app/test/third_test.dart: S3 damaged
+00:17 +132: app/test/third_test.dart: S3 restoreFailure
+00:17 +133: app/test/third_test.dart: S3 archive
+00:17 +134: app/test/third_test.dart: S3 bin
+00:17 +135: app/test/third_test.dart: S3 retention
+00:17 +136: app/test/third_test.dart: S3 shared
+00:17 +137: app/test/third_test.dart: S3 binRollback
+00:17 +138: app/test/third_test.dart: S3 archiveUpgrade
+00:17 +139: app/test/third_test.dart: S3 archiveRollback
+00:17 +140: app/test/third_test.dart: S3 binBackup
+00:18 +141: app/test/third_test.dart: S3 events
+00:18 +142: app/test/third_test.dart: S3 month
+00:18 +143: app/test/third_test.dart: S3 calc
+00:18 +144: app/test/third_test.dart: S3 legacyBackup
+00:18 +145: app/test/third_test.dart: S3 costUpgrade
+00:18 +146: app/test/third_test.dart: S3 costRollback
+00:18 +147: app/test/third_test.dart: S3 costBackup
+00:18 +148: app/test/third_test.dart: S3 costOldBackup
+00:18 +149: app/test/third_test.dart: S3 costSplit
+00:18 +150: app/test/third_test.dart: S3 costCurrencies
+00:18 +151: app/test/third_test.dart: S3 costFail
+00:18 +152: app/test/third_test.dart: S3 summary
+00:18 +153: app/test/third_test.dart: S3 snapshot
+00:18 +154: app/test/third_test.dart: S3 flow
+00:19 +155: app/test/third_test.dart: S3 statsRange
+00:19 +156: app/test/third_test.dart: S3 sales
+00:19 +157: loading app/test/third_ui_test.dart
+00:19 +157: app/test/third_ui_test.dart: S3-26 展开定向消耗、超量和取消不写流水
+00:21 +158: app/test/third_ui_test.dart: S3-26 画廊奇数尾项可进入，恢复默认不改库存
+00:21 +159: app/test/third_ui_test.dart: S3-26 手调总量不合、恢复推荐不更改偏好
+00:22 +160: loading app/test/ui_test.dart
+00:22 +160: app/test/ui_test.dart: (setUpAll)
+00:22 +160: app/test/ui_test.dart: S1-04 S1-24/25/26/29 列表、展开、检索和切换
+00:24 +161: app/test/ui_test.dart: S1-27 S1-33 详情、扣减、撤销
+00:25 +162: app/test/ui_test.dart: S1-28 新增记录与日期切换
+00:25 +163: app/test/ui_test.dart: S1-10 模拟条码匹配添加新批次
+00:26 +164: app/test/ui_test.dart: S1-10 首页扫码，保存并继续扫同码只新增批次
+00:27 +165: app/test/ui_test.dart: S1-10 重扫同码保留日期模式，切换未知码不改原商品
+00:28 +166: app/test/ui_test.dart: S1-10 图片无条码或空白，保留手填信息
+00:28 +167: app/test/ui_test.dart: S1-30 拒绝通知权限不启用、不排程、不发送
+00:28 +168: app/test/ui_test.dart: S1-15 S1-31 设置与规则编辑器
+00:28 +169: app/test/ui_test.dart: S1-10 拒绝摄像头权限或取消，仍可手动录入
+00:29 +170: app/test/ui_test.dart: S1-09 相册取消不创建图片，封面顺序保存到商品
+00:29 +171: app/test/ui_test.dart: S1-09 图片前后移动、移除和扫码关联保留待保存图片
+00:30 +172: app/test/ui_test.dart: (tearDownAll)
+00:30 +172: loading app/test/upgrade_test.dart
+00:31 +172: app/test/upgrade_test.dart: S2-01 数据库 v2 升级、旧快照和回滚 failure=false
+00:31 +173: app/test/upgrade_test.dart: S2-01 数据库 v2 升级、旧快照和回滚 failure=true
+00:31 +174: app/test/upgrade_test.dart: S2-02/08/11 流水写入末端失败时回滚库存与盘点状态
+00:31 +175: All tests passed!
+> Task :app:testReleaseUnitTest
+BUILD SUCCESSFUL in 30s
+package: name='com.local.expiry' versionCode='7' versionName='1.3.2'
+sdkVersion:'26'
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='com.local.expiry.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+launchable-activity: name='com.local.expiry.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+Verified using v2 scheme (APK Signature Scheme v2): true
+Number of signers: 1
+PASS dist/expiry-1.3.2-android.apk EED7E493D620FF7D9C0E2E38AE12C0C292E52F722BDF2E23F492B99900C5D4E1
