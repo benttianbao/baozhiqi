@@ -1,0 +1,5 @@
+Status: ok
+LaunchState: COLD
+Activity: com.local.expiry/.MainActivity
+TotalTime: 394
+PASS official app empty inventory

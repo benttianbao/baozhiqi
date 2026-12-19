@@ -1,0 +1,16 @@
+{
+  "last_success": "2026-12-19T01:57:38",
+  "earliest": "2026-12-20T16:19:24",
+  "latest": "2026-12-21T16:19:24",
+  "observed": "2026-12-19T16:31:07",
+  "boot": 152,
+  "latest_file": "baozhiqi_20261219_163103_661.bzq",
+  "file_count": 9,
+  "reboot_observed": false,
+  "period": "PENDING",
+  "checked_file": "baozhiqi_20261219_163103_661.bzq",
+  "tables": 14,
+  "lots": 18,
+  "movements": 24,
+  "photos": 1
+}

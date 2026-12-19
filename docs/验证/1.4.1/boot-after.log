@@ -1,0 +1,13 @@
+Sat Dec 19 16:30:07 CST 2026
+boot_count=152
+boot_completed=1
+RUNNING_UNLOCKED
+PASS QA directory persisted read and write
+PERIODIC: interval=+1d0h0m0s0ms flex=+1d0h0m0s0ms
+PERSISTED
+Run time: earliest=+23h49m16s670ms, latest=+1d23h49m16s670ms, original latest=+1d23h49m16s670ms
+Last successful run: 2026-12-19 01:57:38
+PASS com.local.expiry.qa 1.4.1+15 in-place upgrade, first install time unchanged, no INTERNET
+PASS device APK SHA256 b3c27e44a006a949f49718d424c8586ddd909fb966201d1d63af86cf4d0cb05f
+PASS com.local.expiry 1.4.1+15 in-place upgrade, first install time unchanged, no INTERNET
+PASS device APK SHA256 3bd38d9266ebd183682bcb225de9d20006ea499b5ee78d049281db257bfebe29

@@ -1,0 +1,6 @@
+PASS com.local.expiry.qa 1.4.1+15 in-place upgrade, first install time unchanged, no INTERNET
+PASS device APK SHA256 b3c27e44a006a949f49718d424c8586ddd909fb966201d1d63af86cf4d0cb05f
+Status: ok
+LaunchState: WARM
+Activity: com.local.expiry.qa/com.local.expiry.MainActivity
+TotalTime: 290
