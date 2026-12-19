@@ -1,0 +1,11 @@
+Shell: CHECK imported=17 errors={}
+Shell: CHECK rows=17 columns=44 diff={自动推算: 3, 图片路径: 1}
+Shell: PASS missing directories detected, 15 active rows, 2 archived, 17 movements, 17 duplicates skipped, no added movement
+00:00 +1: All tests passed!
+Shell: PASS restored 18 rows = 1 recycled + 2 archived + 15 active rows; 14 active batches, 24 movements
+Shell: PASS CSV 17 rows matched restored DB for 43 fields plus image count, including 5 batches totalling 2250 ml
+00:00 +1: All tests passed!
+PASS CSV sha256=5e0fa86374653b95299bb7b8df8e9ab0f5ed17833a8e9a3e79888e4f5705bbc4
+PASS BOM, rows=17, fields=44
+Status counts per row {'临期': 5, '已过期': 1, '无到期日': 6, '已归档': 2, '正常': 3}
+PASS milk ml [1250, 100, 150, 250, 250, 250] 2250

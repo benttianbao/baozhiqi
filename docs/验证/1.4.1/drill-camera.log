@@ -1,0 +1,11 @@
+16:14:41 PASS offline, active default network absent
+16:14:49 PASS offline, active default network absent
+PASS ean
+PASS matching five lots only
+PASS camera service CONNECT, scanner opened then cancelled
+16:14:55 PASS offline, active default network absent
+PASS scan-cancel
+16:14:59 PASS offline, active default network absent
+PASS scan-return
+16:14:59 PASS offline, active default network absent
+16:15:05 PASS Wi-Fi enabled, default network restored

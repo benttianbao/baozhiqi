@@ -1,0 +1,8 @@
+16:16:17 PASS offline, active default network absent
+16:16:22 PASS offline, active default network absent
+PASS export
+CSV utf8bom rows 17 columns 44 uniform True
+16:16:26 PASS offline, active default network absent
+PASS import-menu
+16:16:28 PASS offline, active default network absent
+16:16:34 PASS Wi-Fi enabled, default network restored

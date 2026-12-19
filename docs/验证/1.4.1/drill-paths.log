@@ -1,0 +1,12 @@
+16:08:45 PASS offline, active default network absent
+Status: ok
+LaunchState: COLD
+Activity: com.local.expiry/.MainActivity
+TotalTime: 349
+16:08:49 PASS offline, active default network absent
+PASS main-cold
+16:08:52 PASS offline, active default network absent
+PASS main-menu
+16:08:55 PASS offline, active default network absent
+PASS main-editor
+16:09:08 PASS Wi-Fi enabled, default network restored

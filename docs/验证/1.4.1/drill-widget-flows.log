@@ -1,0 +1,19 @@
+16:12:14 PASS offline, active default network absent
+16:12:23 PASS offline, active default network absent
+PASS expired
+16:12:30 PASS offline, active default network absent
+PASS milk
+16:12:33 PASS offline, active default network absent
+PASS consume
+16:12:37 PASS offline, active default network absent
+PASS cancel
+16:12:41 PASS offline, active default network absent
+PASS cancel-home
+16:12:44 PASS offline, active default network absent
+PASS backup-menu
+16:12:51 PASS offline, active default network absent
+PASS restore
+16:12:57 PASS offline, active default network absent
+PASS restore-cancel
+16:12:57 PASS offline, active default network absent
+16:13:04 PASS Wi-Fi enabled, default network restored
