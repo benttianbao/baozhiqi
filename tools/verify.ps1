@@ -21,6 +21,10 @@ try {
         Assert-BuildStep 'iOS version, channels, assets and widget extension'
         python (Join-Path $PSScriptRoot 'test-ios-tools.py')
         Assert-BuildStep 'iOS verification fixtures'
+        python (Join-Path $PSScriptRoot 'test-local-backup.py')
+        Assert-BuildStep 'backup integrity fixtures'
+        python (Join-Path $PSScriptRoot 'test-qa-period.py')
+        Assert-BuildStep 'periodic backup evidence fixtures'
         if ($Offline) { flutter.bat pub get --offline } else { flutter.bat pub get }
         Assert-BuildStep 'dependencies'
         dart.bat format --output=none --set-exit-if-changed lib test

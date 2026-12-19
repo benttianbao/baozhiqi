@@ -1,0 +1,13 @@
+00:00 +0: S3-06 S4-07 空库和带图备份回验，不生成恢复副本
+00:00 +1: S3-06 S4-07 图片无效时不发布文件，原图与流水不变
+00:00 +2: S3-08 S4-07 Android 实机定期备份恢复，再导出并对账
+PASS exchange tables=14 rows=11 movements=14 photos=1
+PASS exchange tables=14 rows=11 movements=14 photos=1
+PASS exchange tables=14 rows=11 movements=14 photos=1
+PASS exchange tables=14 rows=11 movements=14 photos=1
+PASS exchange tables=14 rows=16 movements=22 photos=1
+PASS exchange tables=14 rows=18 movements=24 photos=1
+PASS exchange tables=14 rows=18 movements=24 photos=1
+PASS exchange tables=14 rows=18 movements=24 photos=1
+PASS exchange tables=14 rows=18 movements=24 photos=1
+00:01 +3: All tests passed!

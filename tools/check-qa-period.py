@@ -1,6 +1,7 @@
 """只读检查 USB 实机上的 QA 每日任务与目录。不会启动应用或触发备份。"""
 import argparse
 from datetime import datetime, timedelta
+from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -65,6 +66,29 @@ def candidate(previous, job, files):
     return None
 
 
+def compare_period(previous, job, files):
+    """系统完成记录、文件和恢复测试是三份不同的证据。这里只筛选待回放文件。"""
+    if (job['boot'] != previous['boot'] or previous['latest_file'] not in files
+            or len(files) < previous['file_count'] or not previous['earliest']
+            or job['observed'] < previous['observed']):
+        return 'CHECK_BASELINE', None
+    last = job['last_success']
+    if not last:
+        return ('CHECK_BASELINE' if previous['last_success'] else 'PENDING'), None
+    if last > job['observed'] or last < (previous['last_success'] or ''):
+        return 'CHECK_BASELINE', None
+    if last <= previous['observed']:
+        return 'PENDING', None
+    if last < previous['earliest']:
+        return 'EARLY_RUN', None
+    match = candidate(previous, job, files)
+    if not match:
+        return 'MISSING_FILE', None
+    if len(files) <= previous['file_count']:
+        return 'CHECK_BASELINE', None
+    return 'REVIEW', match
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', help='QA directory name under Download')
@@ -84,8 +108,7 @@ def main():
     if args.baseline:
         prior = json.loads(args.baseline.read_text(encoding='utf-8-sig'))
         job['reboot_observed'] = job['boot'] > prior['boot']
-        match = candidate(prior, job, files)
-        job['period'] = 'REVIEW' if match else 'PENDING'
+        job['period'], match = compare_period(prior, job, files)
         target = match or target
     size = int(shell('stat', '-c', '%s', folder + target))
     if not 0 < size <= 64 * 1024 * 1024:
@@ -94,7 +117,8 @@ def main():
     if len(raw) != size:
         raise ValueError('incomplete read')
     tables, lots, moves, photos = verify(BytesIO(raw))
-    job.update(checked_file=target, tables=tables, lots=lots, movements=moves, photos=photos)
+    job.update(checked_file=target, sha256=sha256(raw).hexdigest(),
+               tables=tables, lots=lots, movements=moves, photos=photos)
     print(json.dumps(job, indent=2))
 
 

@@ -8,6 +8,8 @@ done
 export FLUTTER_SUPPRESS_ANALYTICS=true COCOAPODS_DISABLE_STATS=true
 python3 tools/check-ios.py
 python3 tools/test-ios-tools.py
+python3 tools/test-local-backup.py
+python3 tools/test-qa-period.py
 cd app
 flutter --version
 xcodebuild -version

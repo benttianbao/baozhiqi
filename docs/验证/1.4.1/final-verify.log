@@ -1,0 +1,37 @@
+PASS shared Android/iOS version source 1.4.1+15
+PASS iOS static checks: 78 project IDs, 26 channel methods, 33 RGB images, plists, XML, App Groups and widget embedding
+Ran 3 tests in 0.014s
+OK
+Ran 2 tests in 0.000s
+OK
+Ran 8 tests in 0.004s
+OK
+No issues found! (ran in 4.1s)
+S3-17 M4 deleting a folder returns all eight lots to default
+S3-17 M5 saved week filter includes both boundaries over 200 lots
+S3-17 M6 March event counts match SQL and March 12
+S3-17 M10 archive three products once and roll back a mixed retry
+S3-17 M12 three CSV fields with BOM and eleven legacy columns
+00:49 +236: All tests passed!
+BUILD SUCCESSFUL in 1s
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='com.local.expiry.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+PASS ClassicLauncher -> MainActivity
+PASS OceanLauncher -> MainActivity
+Verified using v2 scheme (APK Signature Scheme v2): true
+Java com.local.expiry.OfflineTest tests=16 skipped=0 failures=0 errors=0
+0 errors, 7 warnings
+PASS merged manifest com.local.expiry.TodayWidget
+PASS merged manifest com.local.expiry.OutlineWidget
+PASS merged manifest com.local.expiry.ScheduledBackup
+PASS merged manifest android.intent.action.BOOT_COMPLETED
+PASS merged manifest android.appwidget.provider
+PASS manifest no INTERNET / billing / advertising ID
+PASS source scan, no login, VIP, purchase, ads or HTTP client keywords
+PASS com.local.expiry 1.4.1+15 in-place upgrade, first install time unchanged, no INTERNET
+PASS device APK SHA256 3bd38d9266ebd183682bcb225de9d20006ea499b5ee78d049281db257bfebe29
+PASS com.local.expiry.qa 1.4.1+15 in-place upgrade, first install time unchanged, no INTERNET
+PASS device APK SHA256 b3c27e44a006a949f49718d424c8586ddd909fb966201d1d63af86cf4d0cb05f
+PASS bash -n tools/verify-ios.sh
