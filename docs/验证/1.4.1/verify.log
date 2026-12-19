@@ -23,4 +23,4 @@ PASS QA build
 PASS bash -n tools/verify-ios.sh (syntax only)
 PASS 7 Swift syntax trees parsed, Xcode project target membership and embedding checked
 PENDING iOS Xcode build, 6 XCTest cases, simulator bridge and 80 database cases, signing and iPhone tests
-PENDING Android 1.4.1 device installation and regression
+PASS Android 1.4.1 device upgrade and targeted regression (main-upgrade.log, qa-upgrade.log, device.log, backup-device.log)

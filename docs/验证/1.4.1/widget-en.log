@@ -1,0 +1,12 @@
+[552,186][1032,746] com.local.expiry.qa:id/widget_root
+[588,207][996,310] com.local.expiry.qa:id/widget_title Overview
+[588,310][996,413] com.local.expiry.qa:id/widget_active Active   14
+[588,413][996,517] com.local.expiry.qa:id/widget_near Due soon   4
+[588,517][996,621] com.local.expiry.qa:id/widget_expired Expired   1
+[588,621][996,725] com.local.expiry.qa:id/widget_archived Archived   2
+[48,770][1032,1330] com.local.expiry.qa:id/widget_root
+[84,791][996,894] com.local.expiry.qa:id/widget_title Today · 2026-12-19
+[84,894][996,997] com.local.expiry.qa:id/widget_summary Due soon 4 · Expired 1 · Due today 1
+[84,997][996,1101] com.local.expiry.qa:id/widget_line0 酸奶 · Expired 2 d
+[84,1101][996,1205] com.local.expiry.qa:id/widget_line1 Farm 鲜奶 每箱 12… · Due today
+[84,1205][996,1309] com.local.expiry.qa:id/widget_line2 Farm 鲜奶 每箱 12… · Left 1 d

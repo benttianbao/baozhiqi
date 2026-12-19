@@ -1,0 +1,12 @@
+[552,186][1032,746] com.local.expiry.qa:id/widget_root
+[588,207][996,310] com.local.expiry.qa:id/widget_title 库存概览
+[588,310][996,413] com.local.expiry.qa:id/widget_active 在用   14
+[588,413][996,517] com.local.expiry.qa:id/widget_near 临期   4
+[588,517][996,621] com.local.expiry.qa:id/widget_expired 已过期   1
+[588,621][996,725] com.local.expiry.qa:id/widget_archived 已归档   2
+[48,770][1032,1330] com.local.expiry.qa:id/widget_root
+[84,791][996,894] com.local.expiry.qa:id/widget_title 今日 · 2026-12-19
+[84,894][996,997] com.local.expiry.qa:id/widget_summary 临期 4 · 已过期 1 · 今天到期 1
+[84,997][996,1101] com.local.expiry.qa:id/widget_line0 酸奶 · 已过期 2 天
+[84,1101][996,1205] com.local.expiry.qa:id/widget_line1 Farm 鲜奶 每箱 12… · 今天到期
+[84,1205][996,1309] com.local.expiry.qa:id/widget_line2 Farm 鲜奶 每箱 12… · 剩 1 天

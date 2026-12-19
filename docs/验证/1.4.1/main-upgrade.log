@@ -1,0 +1,6 @@
+PASS com.local.expiry 1.4.1+15 in-place upgrade, first install time unchanged, no INTERNET
+PASS device APK SHA256 3bd38d9266ebd183682bcb225de9d20006ea499b5ee78d049281db257bfebe29
+Status: ok
+LaunchState: COLD
+Activity: com.local.expiry/.MainActivity
+TotalTime: 625
