@@ -6,7 +6,9 @@
 
 ## 第四阶段 iOS
 
-先看 [Mac 接续说明](docs/iOS接续.md)和[逐项检查](docs/第四阶段任务清单.md)。从本机 Git 迁移包 `dist/expiry-ios-1.4.1.bundle` 恢复工程后，在 Mac 的仓库根目录运行 `bash tools/verify-ios.sh`。
+[给 Mac Agent 的提示词](docs/Mac-Agent.md) · [Mac 接续说明](docs/iOS接续.md) · [逐项检查](docs/第四阶段任务清单.md)
+
+在 Mac 上运行 `git clone https://github.com/benttianbao/baozhiqi.git`，进入仓库后执行 `bash tools/verify-ios.sh`。GitHub 工作副本已包含源码、测试及文档，无需另取本地迁移包。`dist/` 是 Windows 本机归档目录，构建产物、私有签名文件、原始参考工程和手机备份不随仓库分发。
 
 iOS 支持在「我的 → 桌面组件」设置今日库存的范围。Android 和 iOS 共用备份回读检查和组件跳转校验。每次发布使用 pubspec.yaml 的版本及构建号，验证脚本检查两端配置。
 
