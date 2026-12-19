@@ -10,6 +10,20 @@ final class RunnerTests: XCTestCase {
         XCTAssertThrowsError(try DeviceBridge.lunar(year: 2024, month: 13))
     }
 
+    func testBackupDirectoryConflictPreservesUserFile() throws {
+        let fm = FileManager.default
+        let folder = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? fm.removeItem(at: folder) }
+        let original = Data("preserve".utf8)
+        try original.write(to: folder)
+        XCTAssertThrowsError(try LocalFiles.prepareBackup(at: folder))
+        XCTAssertEqual(try Data(contentsOf: folder), original)
+        try fm.removeItem(at: folder)
+        try LocalFiles.prepareBackup(at: folder)
+        try LocalFiles.prepareBackup(at: folder)
+        XCTAssertTrue(fm.isWritableFile(atPath:folder.path))
+    }
+
     func testCSVEncodingsAndLimits() throws {
         XCTAssertEqual(try LocalFiles.decodeCSV(Data("\u{feff}名称,数量".utf8)), "名称,数量")
         XCTAssertEqual(try LocalFiles.decodeCSV(Data([0xc3,0xfb,0xb3,0xc6])), "名称")
@@ -20,10 +34,10 @@ final class RunnerTests: XCTestCase {
     func testCountsAtMinuteBoundary() throws {
         let today = "2026-12-19"
         func row(_ id: Int, _ batch: Int, _ time: String, archived: Bool = false) -> StockRow {
-            StockRow(id: id, batch: batch, name: "样品", archived: archived,
+            StockRow(id: id, batch: batch, name: "样品", included: true, archived: archived,
                      expiry: time.isEmpty ? "" : today, time: time, critical: today)
         }
-        let original = StockSnapshot(language: "English", space: 1, rows: [
+        let original = StockSnapshot(language: "English", space: 1, node: 0, scopeTitle: "", valid: true, rows: [
             row(1,1,"10:00"), row(2,1,"10:00"), row(3,3,"10:01"), row(4,4,""),
             row(5,5,"09:30",archived: true)
         ])
@@ -38,6 +52,20 @@ final class RunnerTests: XCTestCase {
         XCTAssertEqual(summary.next, now.addingTimeInterval(60))
         XCTAssertEqual(snapshot.summary(at: summary.next, zone: zone).counts, [3,0,2,1])
         XCTAssertEqual(StockSnapshot.empty.summary(at: now, zone: zone).counts, [0,0,0,0])
+    }
+
+    func testWidgetScopeLeavesOverviewIntact() throws {
+        let row = StockRow(id: 1, batch: 1, name: "", included: false, archived: false,
+                           expiry: "", time: "", critical: "")
+        let snapshot = StockSnapshot(language: "", space: 2, node: 3, scopeTitle: "冰箱", valid: true, rows: [row])
+        XCTAssertEqual(snapshot.summary(at: Date()).counts[0], 0)
+        XCTAssertEqual(snapshot.summary(at: Date(), overview: true).counts[0], 1)
+        let url = try XCTUnwrap(URL(string:"expiry-local://stock?space=2&node=3&filter=0&lot=0"))
+        XCTAssertEqual(StockSnapshot.destination(url)?["node"] as? Int, 3)
+        for extra in ["&node=4", "&unexpected=3"] {
+            let invalid = try XCTUnwrap(URL(string:url.absoluteString + extra))
+            XCTAssertNil(StockSnapshot.destination(invalid))
+        }
     }
 
     func testReadOnlyWidgetLinks() throws {

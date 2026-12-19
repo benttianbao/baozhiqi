@@ -31,6 +31,7 @@ public class MainActivity extends FlutterActivity {
         if(intent==null||!TodayWidget.OPEN.equals(intent.getAction()))return null;
         Map<String,Object> args=new HashMap<>();
         args.put("state",intent.getStringExtra("state"));
+        args.put("space",intent.getLongExtra("space",0));
         args.put("node",intent.getIntExtra("node",0));
         args.put("lot",intent.getLongExtra("lot",0));
         intent.setAction(null);

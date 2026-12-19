@@ -1,0 +1,26 @@
+PASS shared Android/iOS version source 1.4.1+15
+PASS iOS static checks: 78 project IDs, 26 channel methods, 33 RGB images, plists, XML, App Groups and widget embedding
+Ran 3 tests in 0.013s
+OK
+Formatted 59 files (0 changed) in 1.07 seconds.
+No issues found! (ran in 4.1s)
+00:48 +231: All tests passed!
+BUILD SUCCESSFUL in 58s
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='com.local.expiry.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+PASS ClassicLauncher -> MainActivity
+PASS OceanLauncher -> MainActivity
+Verified using v2 scheme (APK Signature Scheme v2): true
+0 errors, 7 warnings
+3BD38D9266EBD183682BCB225DE9D20006EA499B5EE78D049281DB257BFEBE29  expiry-1.4.1-android.apk
+com.local.expiry.OfflineTest tests=16 skipped=0 failures=0 errors=0
+PASS exchange tables=14 rows=16 movements=22 photos=1
+PASS exchange tables=14 rows=18 movements=24 photos=1
+PASS exchange tables=14 rows=18 movements=24 photos=1
+PASS QA build
+PASS bash -n tools/verify-ios.sh (syntax only)
+PASS 7 Swift syntax trees parsed, Xcode project target membership and embedding checked
+PENDING iOS Xcode build, 6 XCTest cases, simulator bridge and 80 database cases, signing and iPhone tests
+PENDING Android 1.4.1 device installation and regression

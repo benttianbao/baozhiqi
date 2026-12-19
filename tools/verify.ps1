@@ -17,6 +17,10 @@ try {
     $name = $release.Groups[1].Value
     $code = $release.Groups[2].Value
     if (!$InspectOnly) {
+        python (Join-Path $PSScriptRoot 'check-ios.py')
+        Assert-BuildStep 'iOS version, channels, assets and widget extension'
+        python (Join-Path $PSScriptRoot 'test-ios-tools.py')
+        Assert-BuildStep 'iOS verification fixtures'
         if ($Offline) { flutter.bat pub get --offline } else { flutter.bat pub get }
         Assert-BuildStep 'dependencies'
         dart.bat format --output=none --set-exit-if-changed lib test

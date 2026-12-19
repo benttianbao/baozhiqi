@@ -245,14 +245,16 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       ])));
 
   late Timer clock;
-  static const widgetChannel = MethodChannel('expiry/widget');
   Timer? widgetUpdate;
   void refreshWidgets() {
     widgetUpdate?.cancel();
     widgetUpdate = Timer(const Duration(milliseconds: 250), () async {
       try {
-        await widgetChannel.invokeMethod(
-            'refresh', Platform.isIOS ? widgetSnapshot(stock) : null);
+        if (Platform.isIOS) {
+          await publishIosWidgets(stock);
+        } else {
+          await widgetChannel.invokeMethod('refresh');
+        }
       } on PlatformException {/* 下次前台刷新时重试 */}
     });
   }
@@ -263,38 +265,25 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     if (target == null || !mounted) {
       return;
     }
-    final id = target['node'] as int;
-    if (target['space'] != null && target['space'] != stock.space) {
+    final route = widgetRoute(stock, target);
+    if (route == null) {
       message(context, '组件范围已失效，请重新配置');
       refreshWidgets();
-      return;
-    }
-    final node = stock.node(id);
-    if (id != 0 && (node == null || node['space'] != stock.space)) {
-      message(context, '组件范围已失效，请重新配置');
-      return;
-    }
-    final state = target['state'];
-    if (!['在用', '临期', '已过期', '已归档'].contains(state)) {
-      return;
-    }
-    final scope = <String, dynamic>{
-      if (node != null) orgKeys[node['kind']]!: [id]
-    };
-    final batch = stock.lots.where((l) => l['id'] == target['lot']).firstOrNull;
-    if (batch != null &&
-        stock.accepts(batch, stock.product(batch['pid']), scope)) {
-      await go(context, Details(batch['pid'], batch['id']));
       return;
     }
     if (ModalRoute.of(context)?.isCurrent != true) {
       message(context, '请完成当前操作后再打开组件清单');
       return;
     }
+    final batch = route.lot;
+    if (batch != null) {
+      await go(context, Details(batch['pid'], batch['id']));
+      return;
+    }
     setState(() {
-      reset(scope);
+      reset(route.scope);
       page = 0;
-      filter = state == '在用' ? '全部' : state;
+      filter = route.state == '在用' ? '全部' : route.state;
     });
   }
 

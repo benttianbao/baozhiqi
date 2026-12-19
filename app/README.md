@@ -8,6 +8,8 @@
 
 Flutter 3.24.5、Dart 3.5.4、JDK 17、Android SDK 34、AGP 8.5.2、Gradle 8.7。最低 Android 8.0。Flutter 安装目录可加入当前终端 PATH，不需要 Android Studio。首次构建需获取依赖，应用运行全程离线。
 
+完整检查还需 Python 3。每次改动同步维护 Android 与 iOS，版本统一改 pubspec.yaml。Windows 脚本先验证 iOS 主程序、扩展版本来源和桥接接口。Mac 脚本额外验证编译产物、原生 XCTest 和隔离模拟器的 SQLite 回归。
+
 在依赖已缓存且 Android 工程已初始化的环境，从项目根目录运行 `pwsh -File tools/verify.ps1 -Offline`。该命令使用离线 Pub 和 Gradle，按 pubspec.yaml 核对版本。仅核对现有构建产物可运行 `pwsh -File tools/verify.ps1 -InspectOnly`。
 
 ## 第三阶段真机检查

@@ -95,8 +95,11 @@ class _PeriodicState extends State<PeriodicPage> {
                             : '上次校验通过 · ${DateTime.fromMillisecondsSinceEpoch(last).toString().substring(0, 16)}'),
                         if (status!['valid'] != true ||
                             status!['scheduled'] != true)
-                          const UiText('目录授权或系统任务已失效，请重新选择目录。',
-                              style: TextStyle(color: Colors.red)),
+                          UiText(
+                              Platform.isIOS
+                                  ? '本机备份目录不可用，请检查文件应用中的同名文件和剩余空间。'
+                                  : '目录授权或系统任务已失效，请重新选择目录。',
+                              style: const TextStyle(color: Colors.red)),
                         if (status!['error'] != '')
                           UiText(status!['error'],
                               style: const TextStyle(color: Colors.red)),

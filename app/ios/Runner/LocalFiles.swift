@@ -23,13 +23,26 @@ final class LocalFiles: NSObject, UIDocumentPickerDelegate {
     var backup: URL { scratch.appendingPathComponent("inventory.bzq") }
 
     func prepare() throws {
-        for var url in [root, images, automatic, scratch] {
+        for var url in [root, images, scratch] {
             try fm.createDirectory(at: url, withIntermediateDirectories: true)
             if url == scratch { continue }
             var values = URLResourceValues()
             values.isExcludedFromBackup = true
             try url.setResourceValues(values)
         }
+    }
+
+    // Documents 可由用户管理。备份目录故障不能阻塞启动、拍照和手动恢复。
+    static func prepareBackup(at folder: URL) throws {
+        var url = folder
+        let fm = FileManager.default
+        try fm.createDirectory(at: url, withIntermediateDirectories: true)
+        let attrs = try url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        guard attrs.isDirectory == true, attrs.isSymbolicLink != true, fm.isWritableFile(atPath:url.path)
+            else { throw LocalError.unavailable }
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try url.setResourceValues(values)
     }
 
     func cleanup() throws -> Int {
@@ -63,7 +76,7 @@ final class LocalFiles: NSObject, UIDocumentPickerDelegate {
             }
             picker = UIDocumentPickerViewController(forExporting: [target], asCopy: true)
         }
-        picker.directoryURL = automatic
+        if (try? Self.prepareBackup(at: automatic)) != nil { picker.directoryURL = automatic }
         picker.delegate = self
         picker.modalPresentationStyle = .fullScreen
         operation = action
@@ -123,19 +136,22 @@ final class LocalFiles: NSObject, UIDocumentPickerDelegate {
 
     func periodicStatus() -> [String:Any] {
         let days = prefs.integer(forKey: "backupDays")
+        let valid = days == 0 || (try? Self.prepareBackup(at: automatic)) != nil
         return ["days": days, "last": prefs.double(forKey:"lastBackup") > 0 ? Int64(prefs.double(forKey:"lastBackup")) : 0,
-                "folder":"保质期管家 / Backups", "valid":fm.isWritableFile(atPath:automatic.path),
+                "folder":"保质期管家 / Backups", "valid":valid,
                 "scheduled":days > 0, "error":prefs.string(forKey:"lastError") ?? "", "path": automatic.path]
     }
 
     func configure(_ days: Int) throws {
         guard [0,1,7].contains(days) else { throw LocalError.invalid }
-        try prepare()
+        if days > 0 { try Self.prepareBackup(at: automatic) }
+        else { prefs.removeObject(forKey:"lastBackup") }
         prefs.set(days, forKey:"backupDays")
         prefs.removeObject(forKey:"lastError")
     }
 
     func recordBackup(_ success: Bool) {
+        guard prefs.integer(forKey:"backupDays") > 0 else { return }
         if success {
             prefs.set(Date().timeIntervalSince1970 * 1000, forKey:"lastBackup")
             prefs.removeObject(forKey:"lastError")

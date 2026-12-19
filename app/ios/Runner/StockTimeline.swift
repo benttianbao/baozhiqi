@@ -5,6 +5,7 @@ struct StockRow: Codable {
     let id: Int
     let batch: Int
     let name: String
+    let included: Bool
     let archived: Bool
     let expiry: String
     let time: String
@@ -13,9 +14,12 @@ struct StockRow: Codable {
 
 struct StockSnapshot: Codable {
     static let group = "group.com.local.expiry"
-    static let empty = StockSnapshot(language: "", space: 0, rows: [])
+    static let empty = StockSnapshot(language: "", space: 0, node: 0, scopeTitle: "", valid: true, rows: [])
     let language: String
     let space: Int
+    let node: Int
+    let scopeTitle: String
+    let valid: Bool
     let rows: [StockRow]
 
     static var file: URL? {
@@ -27,7 +31,7 @@ struct StockSnapshot: Codable {
         language == "English" ? en : (language == "繁體中文" ? tw : cn)
     }
 
-    func summary(at now: Date, zone: TimeZone = .current) -> StockSummary {
+    func summary(at now: Date, zone: TimeZone = .current, overview: Bool = false) -> StockSummary {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = zone
         let c = cal.dateComponents([.year,.month,.day,.hour,.minute], from: now)
@@ -37,7 +41,7 @@ struct StockSnapshot: Codable {
         var groups = Array(repeating: Set<Int>(), count: 4)
         var names = [StockRow]()
         var today = Set<Int>()
-        for row in rows {
+        for row in rows where overview || (valid && row.included) {
             if row.archived {
                 groups[3].insert(row.batch)
                 continue
@@ -61,16 +65,20 @@ struct StockSnapshot: Codable {
 
     static let states = ["在用","临期","已过期","已归档"]
     static func destination(_ url: URL) -> [String:Any]? {
-        guard url.scheme == "expiry-local", url.host == "stock",
+        guard url.scheme == "expiry-local", url.host == "stock", url.path.isEmpty, url.user == nil, url.port == nil,
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
         let values = components.queryItems ?? []
+        let keys = Set(values.map { $0.name })
+        guard keys.count == values.count, keys.isSubset(of: ["space","filter","node","lot"]) else { return nil }
         func number(_ key: String) -> Int? {
             guard let raw = values.first(where: { $0.name == key })?.value else { return nil }
             return Int(raw)
         }
         guard let index = number("filter"), states.indices.contains(index),
               let lot = number("lot"), lot >= 0, let space = number("space"), space > 0 else { return nil }
-        return ["state": states[index], "lot":lot, "node":0, "space":space]
+        let node = keys.contains("node") ? (number("node") ?? -1) : 0
+        guard node >= 0 else { return nil }
+        return ["state": states[index], "lot":lot, "node":node, "space":space]
     }
 }
 

@@ -29,27 +29,6 @@ Future<void> relocateImages(Database db, Directory images) async {
   });
 }
 
-RowData widgetSnapshot(Inventory s) {
-  final names = {for (final p in s.products) p['id']: p['name']};
-  final rows = s.lots.toList()..sort(byDate);
-  return {
-    'space': s.space,
-    'language': s.option('语言'),
-    'rows': [
-      for (final l in rows)
-        {
-          'id': l['id'],
-          'batch': batchId(l),
-          'name': names[l['pid']],
-          'archived': l['qty'] == 0,
-          'expiry': l['expiry'] ?? '',
-          'time': l['expiryTime'] ?? '',
-          'critical': l['critical'] ?? ''
-        }
-    ]
-  };
-}
-
 bool backupDue(int days, int last, int now) {
   if (days != 1 && days != 7) return false;
   return last == 0 || now - last >= Duration(days: days).inMilliseconds;
@@ -61,8 +40,7 @@ Future<File> writeVerifiedBackup(
   final temp = File('${target.path}/.$name.partial');
   try {
     await exportBackup(s, images, temp);
-    final plan = await BackupPlan.inspect(s, images, temp);
-    await plan.discard();
+    await BackupPlan.verify(s, temp);
     return await temp.rename('${target.path}/$name.bzq');
   } finally {
     if (await temp.exists()) await temp.delete();
@@ -80,6 +58,7 @@ Future<bool> checkIosBackup({bool force = false}) async {
     if (!force &&
         !backupDue(state['days'], state['last'],
             DateTime.now().millisecondsSinceEpoch)) return true;
+    if (state['valid'] == false) throw const FormatException('备份未完成');
     final paths = (await device.invokeListMethod<String>('backupPaths'))!;
     await writeVerifiedBackup(
         stock, Directory(paths.first), Directory(state['path']));

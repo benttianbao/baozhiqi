@@ -95,8 +95,15 @@ class BackupPlan {
   BackupPlan._(this.tables, this._staged);
   String get summary =>
       '${tables["space"]!.length} 个空间 · ${tables["product"]!.length} 种商品 · ${tables["lot"]!.length} 条库存与分份记录 · ${tables["movement"]!.length} 条流水 · ${_staged.length} 张图片';
-  static Future<BackupPlan> inspect(
-      Inventory s, Directory images, File file) async {
+  // 只读回验与恢复共用解析规则。只有准备恢复时才在图片目录创建副本。
+  static Future<void> verify(Inventory s, File file) async {
+    await _parse(s, null, file);
+  }
+
+  static Future<BackupPlan> inspect(Inventory s, Directory images, File file) =>
+      _parse(s, images, file);
+  static Future<BackupPlan> _parse(
+      Inventory s, Directory? images, File file) async {
     final input = await file.open();
     final result = BackupPlan._({}, []);
     try {
@@ -143,12 +150,14 @@ class BackupPlan {
         result.tables[table] = rows;
       }
       result._validate();
-      await images.create(recursive: true);
+      if (images != null) await images.create(recursive: true);
+      int nextPhoto = 0;
       final stamp = DateTime.now().microsecondsSinceEpoch;
       for (final p in result.tables['product']!) {
         final target = <String>[];
         for (final key in _photos(p)) {
-          require(key == result._staged.length, '图片索引错误');
+          require(key is int && key == nextPhoto, '图片索引错误');
+          nextPhoto++;
           final data = await _read(input, _maxPhoto);
           require(
               data.length >= 4 &&
@@ -157,13 +166,14 @@ class BackupPlan {
                   data[data.length - 2] == 255 &&
                   data.last == 217,
               '图片内容损坏');
+          if (images == null) continue;
           final f = File('${images.path}/product-r$stamp-$key.jpg');
           await f.create(exclusive: true);
           result._staged.add(f);
           await f.writeAsBytes(data, flush: true);
           target.add(f.path);
         }
-        p['photos'] = jsonEncode(target);
+        if (images != null) p['photos'] = jsonEncode(target);
       }
       require(await input.position() == await input.length(), '备份中存在多余内容');
       return result;

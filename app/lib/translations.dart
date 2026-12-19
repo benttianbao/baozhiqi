@@ -1,5 +1,17 @@
 // 只翻译展示词条，存储、筛选键与交换格式沿用原值。
 const phrases = <String, (String, String)>{
+  '本机备份目录不可用': ('Local backup folder unavailable', '本機備份目錄不可用'),
+  '请检查文件应用中的同名文件和剩余空间': (
+    'Check for a file named Backups in Files and available storage',
+    '請檢查檔案應用中的同名檔案和剩餘空間'
+  ),
+  '今日库存显示范围': ('Today widget scope', '今日庫存顯示範圍'),
+  '同一空间的今日库存组件共用选择': (
+    'All Today widgets for this space use this selection',
+    '同一空間的今日庫存組件共用選擇'
+  ),
+  '库存概览始终显示整个空间': ('Overview always shows the entire space', '庫存概覽始終顯示整個空間'),
+  '组件更新失败': ('Widget update failed', '組件更新失敗'),
   '长按主屏幕添加今日库存和库存概览': (
     'Hold the Home Screen to add Today or Overview',
     '長按主畫面新增今日庫存和庫存概覽'

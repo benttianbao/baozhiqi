@@ -12,6 +12,7 @@ final class WidgetData {
     final List<Long> lots=new ArrayList<>();
     final LocalDate date;
     final LocalTime time;
+    long space;
     String language="";
     String text(String cn,String tw,String en){
         return "English".equals(language)?en:"繁體中文".equals(language)?tw:cn;

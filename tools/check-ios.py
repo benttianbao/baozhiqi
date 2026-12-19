@@ -1,4 +1,5 @@
 """Offline checks for the iOS host, extension and Flutter channel contract."""
+import argparse
 import json
 from pathlib import Path
 import plistlib
@@ -17,6 +18,28 @@ def require(ok, message):
 
 def plist(name):
     return plistlib.loads((IOS / name).read_bytes())
+
+
+def release():
+    text = (ROOT / "pubspec.yaml").read_text(encoding="utf-8")
+    version = re.search(r"(?m)^version:\s*(\d+\.\d+\.\d+)\+(\d+)\s*$", text)
+    require(version, "Missing shared app version")
+    return version.groups()
+
+
+def check_version(metadata, expected, label):
+    version = metadata.get("CFBundleShortVersionString"), metadata.get("CFBundleVersion")
+    require(version == expected, f"{label}: expected {expected}, found {version}")
+
+
+def check_product(path):
+    app = plistlib.loads((path / "Info.plist").read_bytes())
+    extension = plistlib.loads((path / "PlugIns/ExpiryWidgets.appex/Info.plist").read_bytes())
+    check_version(app, release(), "Runner")
+    check_version(extension, release(), "ExpiryWidgets")
+    require(extension["CFBundleIdentifier"] == app["CFBundleIdentifier"] + ".widgets",
+            "Unexpected widget bundle ID")
+
 
 
 def check():
@@ -41,6 +64,15 @@ def check():
     require(sources == set(re.findall(r'path = "?([\w.-]+\.swift)"?;', pbx)),
             "Swift project and source file lists differ")
     app = plist("Runner/Info.plist")
+    variables = ("$(FLUTTER_BUILD_NAME)", "$(FLUTTER_BUILD_NUMBER)")
+    check_version(app, variables, "Runner source")
+    check_version(plist("ExpiryWidgets/Info.plist"), variables, "ExpiryWidgets source")
+    for config in ("Debug", "Release", "Widget"):
+        require('#include "Generated.xcconfig"' in (IOS / "Flutter" / (config + ".xcconfig")).read_text(),
+                f"Missing Flutter version settings in {config}")
+    require(pbx.count("CODE_SIGN_ENTITLEMENTS = ExpiryWidgets/ExpiryWidgets.entitlements;") == 3,
+            "Missing widget configurations")
+    print("PASS shared Android/iOS version source " + "+".join(release()))
     require(app.get("NSCameraUsageDescription") and app.get("NSPhotoLibraryUsageDescription"), "Media permissions")
     require("NSAppTransportSecurity" not in app and "UIBackgroundModes" not in app, "Unexpected capabilities")
     require("expiry-local" in app["CFBundleURLTypes"][0]["CFBundleURLSchemes"], "Widget links")
@@ -81,4 +113,11 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--product", type=Path)
+    args = parser.parse_args()
+    if args.product:
+        check_product(args.product)
+        print("PASS built iOS host and extension version " + "+".join(release()))
+    else:
+        check()

@@ -7,6 +7,7 @@ for tool in python3 flutter pod xcodebuild xcrun plutil; do
 done
 export FLUTTER_SUPPRESS_ANALYTICS=true COCOAPODS_DISABLE_STATS=true
 python3 tools/check-ios.py
+python3 tools/test-ios-tools.py
 cd app
 flutter --version
 xcodebuild -version
@@ -18,6 +19,7 @@ plutil -lint ios/Runner.xcodeproj/project.pbxproj
 flutter build ios --simulator --debug --no-pub
 product=build/ios/iphonesimulator/Runner.app
 extension="$product/PlugIns/ExpiryWidgets.appex"
+python3 ../tools/check-ios.py --product "$product"
 for bundle in "$product" "$extension"; do
   plutil -lint "$bundle/Info.plist"
   test -x "$bundle/$(plutil -extract CFBundleExecutable raw "$bundle/Info.plist")"
@@ -40,6 +42,7 @@ if not choices:
 print(max(choices)[-1])')"
 fi
 xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -destination "platform=iOS Simulator,id=$sim" -derivedDataPath "$PWD/build/ios-check" CODE_SIGNING_ALLOWED=NO test
+python3 ../tools/verify-ios-simulator.py
 flutter build ios --release --no-codesign --no-pub
-test -d build/ios/iphoneos/Runner.app/PlugIns/ExpiryWidgets.appex
+python3 ../tools/check-ios.py --product build/ios/iphoneos/Runner.app
 echo "PASS iOS simulator, XCTest and unsigned device build. Signing and real-device checks remain."

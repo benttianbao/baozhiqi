@@ -37,7 +37,13 @@ final class DeviceBridge {
             let next = destination
             destination = nil
             reply(next)
-        case "refresh":
+        case "scope":
+            guard let args = call.arguments as? [String:Any], let space = args["space"] as? Int, space > 0 else {
+                reply(FlutterError(code:"scope",message:"组件范围已失效",details:nil)); return
+            }
+            reply(prefs.integer(forKey:"widget.node.\(space)"))
+        case "refresh", "setScope":
+            let saveScope = call.method == "setScope"
             guard let raw = call.arguments as? [String:Any], JSONSerialization.isValidJSONObject(raw) else {
                 reply(FlutterError(code:"snapshot",message:"组件数据无效",details:nil)); return
             }
@@ -45,8 +51,9 @@ final class DeviceBridge {
                 do {
                     guard let file = StockSnapshot.file else { throw LocalError.unavailable }
                     let bytes = try JSONSerialization.data(withJSONObject: raw, options: [.sortedKeys])
-                    if bytes != self.previous {
-                        _ = try JSONDecoder().decode(StockSnapshot.self, from: bytes)
+                    let data = try JSONDecoder().decode(StockSnapshot.self, from: bytes)
+                    guard data.space > 0, data.node >= 0, !saveScope || data.valid else { throw LocalError.invalid }
+                    if bytes != self.previous || !FileManager.default.fileExists(atPath:file.path) {
                         try bytes.write(to:file,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication])
                         var url = file
                         var values = URLResourceValues()
@@ -55,6 +62,7 @@ final class DeviceBridge {
                         self.previous = bytes
                         WidgetCenter.shared.reloadAllTimelines()
                     }
+                    if saveScope { self.prefs.set(data.node, forKey:"widget.node.\(data.space)") }
                     DispatchQueue.main.async { reply(nil) }
                 } catch {
                     DispatchQueue.main.async { reply(FlutterError(code:"widgets",message:"组件共享目录不可用",details:nil)) }

@@ -1,7 +1,7 @@
 name: expiry
 description: 保质期管家 • 离线库存与批次管理
 publish_to: none
-version: 1.4.0+14
+version: 1.4.1+15
 environment:
   sdk: '>=3.5.0 <4.0.0'
 dependencies:

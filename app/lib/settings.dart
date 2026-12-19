@@ -62,6 +62,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
             }
           } else {
             await exportBackup(stock, images, file);
+            await BackupPlan.verify(stock, file);
             if (await device.invokeMethod<bool>('writeBackup') == true &&
                 mounted) message(context, '完整备份已保存');
           }
@@ -180,10 +181,11 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
             subtitle: const UiText('模板、底部导航、快捷操作及外观'),
             onTap: () => go(context, const PreferencesPage())),
         if (Platform.isIOS)
-          const ListTile(
-              leading: Icon(Icons.widgets_outlined),
-              title: UiText('桌面组件'),
-              subtitle: UiText('长按主屏幕添加今日库存和库存概览')),
+          ListTile(
+              leading: const Icon(Icons.widgets_outlined),
+              title: const UiText('桌面组件'),
+              subtitle: const UiText('今日库存显示范围'),
+              onTap: () => go(context, const WidgetRangePage())),
         if (Platform.isAndroid)
           ListTile(
               leading: const Icon(Icons.widgets_outlined),

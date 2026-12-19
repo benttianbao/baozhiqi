@@ -55,31 +55,31 @@ public class TodayWidget extends AppWidgetProvider {
         for(int i=0;i<tags.length();i++)if(belongs(nodes,tags.getInt(i),id))return true;
         return false;
     }
-    private static PendingIntent link(Context c,int id,int index,String state,int scope,long lot){
+    private static PendingIntent link(Context c,int id,int index,long space,String state,int scope,long lot){
         Intent event=new Intent(c,MainActivity.class).setAction(OPEN)
                 // 旧 PendingIntent 的 UPDATE_CURRENT 只更新附加参数，升级后需换身份才能应用 CLEAR_TOP。
                 .addCategory("com.local.expiry.widget.REUSE")
                 .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                .putExtra("state",state).putExtra("node",scope).putExtra("lot",lot);
+                .putExtra("space",space).putExtra("state",state).putExtra("node",scope).putExtra("lot",lot);
         return PendingIntent.getActivity(c,16*id+index+1024,event,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
     }
     static RemoteViews views(Context c,int id,boolean small,WidgetData data,int scope,String title,String error){
         RemoteViews views=new RemoteViews(c.getPackageName(),small?R.layout.widget_outline:R.layout.widget_today);
-        views.setOnClickPendingIntent(R.id.widget_root,link(c,id,0,"在用",scope,0));
+        views.setOnClickPendingIntent(R.id.widget_root,link(c,id,0,data.space,"在用",scope,0));
         views.setTextViewText(R.id.widget_title,error!=null?error:small?data.label(data.empty()?"还没有记录":"库存概览"):
                 data.text("今日","今日","Today")+" · "+data.date+title);
         if(small){
             int[] values={data.active.size(),data.near.size(),data.expired.size(),data.archived.size()};
             for(int n=0;n<4;n++){
                 views.setTextViewText(COUNTS[n],data.label(LABELS[n])+"   "+(error==null?values[n]:"—"));
-                views.setOnClickPendingIntent(COUNTS[n],link(c,id,n+1,LABELS[n],0,0));
+                views.setOnClickPendingIntent(COUNTS[n],link(c,id,n+1,data.space,LABELS[n],0,0));
             }
         }else{
             views.setTextViewText(R.id.widget_summary,error==null?data.summary():"请打开保质期管家检查");
             for(int n=0;n<3;n++){
                 boolean found=n<data.lots.size()&&error==null;
                 views.setTextViewText(LINES[n],found?data.titles.get(n):"");
-                views.setOnClickPendingIntent(LINES[n],link(c,id,n+1,"在用",scope,found?data.lots.get(n):0));
+                views.setOnClickPendingIntent(LINES[n],link(c,id,n+1,data.space,"在用",scope,found?data.lots.get(n):0));
             }
         }
         return views;
@@ -89,11 +89,12 @@ public class TodayWidget extends AppWidgetProvider {
     }
     static void load(SQLiteDatabase db, Map<Integer,Node> nodes, Map<Integer,WidgetData> cache) throws Exception {
         String lang=language(db);
-        for(WidgetData data:cache.values())data.language=lang;
+        long space=android.database.DatabaseUtils.longForQuery(db,"SELECT v FROM pref WHERE k='activeSpace'",null);
+        for(WidgetData data:cache.values()){data.language=lang;data.space=space;}
         String query="SELECT l.id,CASE WHEN l.origin=0 THEN l.id ELSE l.origin END,p.name,l.qty,l.expiry,l.expiryTime,l.critical,l.folder,l.location,l.tags "+
-                "FROM lot l JOIN product p ON p.id=l.pid WHERE l.deletedAt=0 AND l.space=(SELECT v FROM pref WHERE k='activeSpace') "+
+                "FROM lot l JOIN product p ON p.id=l.pid WHERE l.deletedAt=0 AND l.space=? "+
                 "ORDER BY l.expiry='',l.expiry,l.expiryTime='',l.expiryTime,l.id";
-        try(Cursor rows=db.rawQuery(query,null)){
+        try(Cursor rows=db.rawQuery(query,new String[]{Long.toString(space)})){
             while(rows.moveToNext()){
                 for(Map.Entry<Integer,WidgetData> entry:cache.entrySet())if(matches(rows,entry.getKey(),nodes)){
                     entry.getValue().row(rows.getLong(0),rows.getLong(1),rows.getString(2),rows.getLong(3),

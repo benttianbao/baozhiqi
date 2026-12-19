@@ -5,20 +5,22 @@ private struct Entry: TimelineEntry {
     let date: Date
     let data: StockSnapshot
     let available: Bool
-    var report: StockSummary { data.summary(at: date) }
+    let overview: Bool
+    var report: StockSummary { data.summary(at: date, overview: overview) }
     func url(_ index: Int, lot: Int = 0) -> URL {
-        URL(string: "expiry-local://stock?space=\(data.space)&filter=\(index)&lot=\(lot)")!
+        URL(string: "expiry-local://stock?space=\(data.space)&node=\(overview ? 0 : data.node)&filter=\(index)&lot=\(lot)")!
     }
 }
 
 private struct Provider: TimelineProvider {
-    func placeholder(in context: Context) -> Entry { Entry(date: Date(), data: .empty, available: false) }
+    let overview: Bool
+    func placeholder(in context: Context) -> Entry { Entry(date: Date(), data: .empty, available: false, overview: overview) }
     func load() -> Entry {
         if let url = StockSnapshot.file, let bytes = try? Data(contentsOf: url),
            let snapshot = try? JSONDecoder().decode(StockSnapshot.self, from: bytes) {
-            return Entry(date: Date(), data: snapshot, available: true)
+            return Entry(date: Date(), data: snapshot, available: true, overview: overview)
         }
-        return Entry(date: Date(), data: .empty, available: false)
+        return Entry(date: Date(), data: .empty, available: false, overview: overview)
     }
     func getSnapshot(in context: Context, completion: @escaping (Entry) -> Void) { completion(load()) }
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> Void) {
@@ -26,7 +28,7 @@ private struct Provider: TimelineProvider {
         var items = [first]
         var next = first.report.next
         for _ in 0..<12 {
-            let entry = Entry(date: next, data: first.data, available: first.available)
+            let entry = Entry(date: next, data: first.data, available: first.available, overview: overview)
             items.append(entry)
             next = entry.report.next
         }
@@ -45,10 +47,13 @@ private struct StockView: View {
         let dueToday = data.text("今天到期","今天到期","Due today")
         let colors: [Color] = [.primary,.orange,.red,.secondary]
         VStack(alignment: .leading, spacing: 6) {
-            Text(overview ? data.text("库存概览","庫存概覽","Overview") : data.text("今日库存","今日庫存","Today"))
-                .font(.headline).foregroundColor(.green)
+            let title = overview ? data.text("库存概览","庫存概覽","Overview") : data.text("今日库存","今日庫存","Today")
+            Text(!overview && data.valid && data.node > 0 ? title + " · " + data.scopeTitle : title)
+                .font(.headline).foregroundColor(.green).lineLimit(1).truncationMode(.middle)
             if !entry.available {
-                Text("请打开保质期管家")
+                Text(data.text("请打开保质期管家","請開啟保質期管家","Open Shelf Life"))
+            } else if !overview && !data.valid {
+                Text(data.text("范围已失效，请在应用内重新选择","範圍已失效，請在應用內重新選擇","Choose another scope in the app"))
             } else if overview {
                 ForEach(0..<4, id: \.self) { i in
                     Link(destination: entry.url(i)) {
@@ -77,7 +82,7 @@ private struct StockView: View {
 private struct InventoryWidget: Widget {
     let overview: Bool
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: overview ? "StockOverview" : "StockToday", provider: Provider()) { entry in
+        StaticConfiguration(kind: overview ? "StockOverview" : "StockToday", provider: Provider(overview: overview)) { entry in
             if #available(iOS 17.0, *) {
                 StockView(entry: entry, overview: overview).containerBackground(for: .widget) { Color(uiColor: .systemBackground) }
             } else {

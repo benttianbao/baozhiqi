@@ -18,6 +18,7 @@ part 'home.dart';
 part 'strings.dart';
 part 'launcher.dart';
 part 'ios_support.dart';
+part 'stock_widgets.dart';
 part 'csv_page.dart';
 part 'navigation.dart';
 part 'customize.dart';
