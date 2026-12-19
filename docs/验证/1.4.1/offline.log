@@ -1,0 +1,21 @@
+PASS com.local.expiry 1.4.1+15 in-place upgrade, first install time unchanged, no INTERNET
+PASS device APK SHA256 3bd38d9266ebd183682bcb225de9d20006ea499b5ee78d049281db257bfebe29
+15:55:14 PASS offline, active default network absent
+PASS com.local.expiry.qa 1.4.1+15 in-place upgrade, first install time unchanged, no INTERNET
+PASS device APK SHA256 b3c27e44a006a949f49718d424c8586ddd909fb966201d1d63af86cf4d0cb05f
+Status: ok
+LaunchState: COLD
+Activity: com.local.expiry.qa/com.local.expiry.MainActivity
+TotalTime: 271
+S3QA PASS csvPaths
+S3QA PASS prefsRestore
+S3QA PASS lunar
+S3QA READY
+PASS 57/57 QA checks, READY
+15:55:25 PASS offline, active default network absent
+15:55:28 PASS offline, active default network absent
+15:55:31 PASS offline, active default network absent
+15:55:33 PASS offline, active default network absent
+15:55:36 PASS offline, active default network absent
+15:55:36 PASS offline, active default network absent
+15:55:42 PASS Wi-Fi enabled, default network restored
